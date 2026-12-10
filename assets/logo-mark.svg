@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#1a8fff">
+  <!-- Placeholder mark modeled on the Hartech favicon. Replace with the official logo file. -->
+  <circle cx="16" cy="16" r="4.5"/>
+  <rect x="13" y="2" width="6" height="6" rx="1.2"/>
+  <rect x="13" y="24" width="6" height="6" rx="1.2"/>
+  <rect x="2" y="13" width="6" height="6" rx="1.2"/>
+  <rect x="24" y="13" width="6" height="6" rx="1.2"/>
+  <rect x="5" y="5" width="4" height="4" rx="1" opacity=".55"/>
+  <rect x="23" y="5" width="4" height="4" rx="1" opacity=".55"/>
+  <rect x="5" y="23" width="4" height="4" rx="1" opacity=".55"/>
+  <rect x="23" y="23" width="4" height="4" rx="1" opacity=".55"/>
+</svg>

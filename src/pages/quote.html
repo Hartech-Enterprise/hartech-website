@@ -1,0 +1,56 @@
+<!-- title: Quote Cart | Hartech Solutions -->
+<!-- description: Review your selected products and send a quote request to Hartech Solutions. -->
+<!-- nav: shop -->
+<!-- scripts: data/products.js js/catalog.js js/quote.js -->
+  <main id="main">
+    <section class="page-hero page-hero--compact">
+      <div class="container">
+        <p class="sec-index mono">[Quote] Request pricing</p>
+        <div class="page-hero__row">
+          <h1>Your quote cart</h1>
+          <p class="page-hero__intro">Review your items, add your details, and send. Our sales team replies with business pricing within 24 business hours. No payment is taken here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container quote">
+      <div class="quote__items">
+        <div class="quote__list" id="quoteList"></div>
+        <div class="empty" id="quoteEmpty" hidden>
+          <svg class="i"><use href="#i-clipboard"/></svg>
+          <h3>Your quote cart is empty</h3>
+          <p>Browse the catalog and add products to request business pricing.</p>
+          <a href="shop.html" class="btn btn--primary btn--sm">Browse products</a>
+        </div>
+        <noscript><p class="empty">Please enable JavaScript to use the quote cart, or email sales@hartechsolutions.com.</p></noscript>
+      </div>
+
+      <aside class="quote__side">
+        <div class="quote__summary frame" id="quoteSummary">
+          <div class="spec__head mono"><span>Summary</span><span id="sumItems">0 items</span></div>
+          <dl class="quote__totals">
+            <div><dt>Listed-price items</dt><dd id="sumListed">₱0</dd></div>
+            <div><dt>Priced on request</dt><dd id="sumRequest">0</dd></div>
+          </dl>
+          <p class="quote__note">Final pricing, availability and delivery are confirmed in your quote.</p>
+        </div>
+
+        <form class="quote__form frame" id="quoteForm" novalidate>
+          <h2>Your details</h2>
+          <div class="field"><label for="qf-name">Full name</label><input id="qf-name" name="name" required maxlength="80" autocomplete="name" /></div>
+          <div class="field"><label for="qf-company">Company <span class="muted">(optional)</span></label><input id="qf-company" name="company" maxlength="100" autocomplete="organization" /></div>
+          <div class="field-row">
+            <div class="field"><label for="qf-email">Email</label><input id="qf-email" name="email" type="email" required maxlength="254" autocomplete="email" /></div>
+            <div class="field"><label for="qf-phone">Mobile number</label><input id="qf-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="09XX XXX XXXX" /></div>
+          </div>
+          <div class="field"><label for="qf-location">Delivery location</label><input id="qf-location" name="location" maxlength="100" placeholder="City / province" /></div>
+          <div class="field"><label for="qf-notes">Notes <span class="muted">(optional)</span></label><textarea id="qf-notes" name="notes" rows="3" maxlength="600" placeholder="Timeline, project details, special requirements…"></textarea></div>
+          <!-- Honeypot: hidden from people, bots tend to fill it in -->
+          <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn--primary quote__submit" type="submit">Send quote request <svg class="i i--sm"><use href="#i-arrow"/></svg></button>
+          <p class="quote__privacy">Opens your email app with your request addressed to sales@hartechsolutions.com. Your information is only used to prepare your quote.</p>
+          <p class="form-msg" id="quoteMsg" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+  </main>

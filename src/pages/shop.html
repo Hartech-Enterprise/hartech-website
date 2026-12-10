@@ -1,0 +1,102 @@
+<!-- title: Shop Now | Hartech Solutions -->
+<!-- description: Shop genuine IT, security, networking, storage and power products from trusted brands. Add items to your quote cart for business pricing from Hartech Solutions. -->
+<!-- nav: shop -->
+<!-- scripts: data/products.js js/catalog.js js/shop.js -->
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="sec-index mono">[Shop] Hartech store</p>
+        <div class="page-hero__row">
+          <h1>Shop Now</h1>
+          <p class="page-hero__intro">Genuine products from brands we trust and support. Prices are shown where available. For everything else, add it to your quote cart and our team will send business pricing.</p>
+        </div>
+        <dl class="page-hero__stats mono">
+          <div><dt>Products</dt><dd id="statProducts">188</dd></div>
+          <div><dt>Brands</dt><dd id="statBrands">23</dd></div>
+          <div><dt>Categories</dt><dd>8</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="shop container" aria-label="Product catalog">
+      <div class="cat-chips" id="catChips" aria-label="Categories"></div>
+
+      <div class="shop__layout">
+        <aside class="shop__filters" id="filters" aria-label="Filters">
+          <div class="shop__filters-head">
+            <h2 class="mono">Filters</h2>
+            <button class="icon-btn show-md" id="filtersClose" type="button" aria-label="Close filters"><svg class="i"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="filter-block">
+            <label class="filter-block__title mono" for="q">Search</label>
+            <div class="field-icon">
+              <svg class="i"><use href="#i-search"/></svg>
+              <input type="search" id="q" placeholder="Name, brand, model…" maxlength="100" autocomplete="off" />
+            </div>
+          </div>
+          <div class="filter-block">
+            <p class="filter-block__title mono">Brand</p>
+            <div class="brand-list" id="brandList"></div>
+          </div>
+          <div class="filter-block">
+            <label class="check"><input type="checkbox" id="pricedOnly" /><span>Listed price only</span></label>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="clearFilters" type="button">Clear all filters</button>
+        </aside>
+
+        <div class="shop__main">
+          <div class="shop__toolbar">
+            <p class="shop__count" id="resultCount" role="status" aria-live="polite"></p>
+            <div class="shop__tools">
+              <button class="btn btn--ghost btn--sm show-md" id="filtersOpen" type="button"><svg class="i i--sm"><use href="#i-filter"/></svg>Filters</button>
+              <label class="select">
+                <span class="sr-only">Sort products</span>
+                <select id="sort">
+                  <option value="featured">Featured</option>
+                  <option value="name">Name A–Z</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="pgrid" id="grid"></div>
+          <noscript><p class="empty">Please enable JavaScript to browse the catalog, or call us at +63 917 105 5611.</p></noscript>
+
+          <div class="empty" id="empty" hidden>
+            <svg class="i"><use href="#i-search"/></svg>
+            <h3>No products match those filters</h3>
+            <p>Try a different search, or tell us what you need and we'll source it for you.</p>
+            <a href="index.html#contact" class="btn btn--primary btn--sm">Ask our team</a>
+          </div>
+
+          <div class="shop__more">
+            <button class="btn btn--ghost" id="loadMore" type="button" hidden>Load more products</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container shop-ctas">
+        <div class="shop-cta frame">
+          <span class="shop-cta__icon"><svg class="i"><use href="#i-box"/></svg></span>
+          <div>
+            <h2>Buying in bulk?</h2>
+            <p>Volume pricing, multi-brand consolidation and one invoice for corporate and government orders.</p>
+          </div>
+          <a href="quote.html" class="btn btn--primary">Request a quote</a>
+        </div>
+        <div class="shop-cta shop-cta--shopee frame">
+          <span class="shop-cta__icon"><svg class="i"><use href="#i-shopee"/></svg></span>
+          <div>
+            <h2>Prefer to check out online?</h2>
+            <p>Find selected Hartech products on our Shopee store.</p>
+          </div>
+          <!-- TODO: replace with Hartech's Shopee shop URL -->
+          <a href="https://shopee.ph/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Visit Shopee <svg class="i i--sm"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
