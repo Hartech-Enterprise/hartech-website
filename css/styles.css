@@ -559,6 +559,42 @@ p { margin: 0 0 1em; }
 .hero .hero__line, .hero .fig__legend li { transition: opacity .5s var(--ease); }
 .hero.is-zoomed .fig__legend li:not(.is-active) { opacity: .35; }
 .hero--tour.is-zoomed .hero__line:not(.is-active) { opacity: .22; }
+/* 3D background (js/hero3d.js): fills the hero behind the copy; the figure card shrinks to its legend */
+.hero__scene { display: none; }
+.hero--3d .hero__track { position: relative; }
+.hero--3d .hero__scene { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero__scene canvas { display: block; width: 100%; height: 100%; }
+.hero--3d .hero__scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 42%, transparent 70%);
+}
+.hero--3d .hero__inner { z-index: 1; }
+.hero--3d:not(.hero--tour) .hero__inner { position: relative; }
+.hero--3d .fig { background: none; box-shadow: none; border: 0; padding: 0; }
+.hero--3d .fig__head, .hero--3d .fig__stage { display: none; }
+.hero--3d .fig__legend {
+  border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 16px;
+  background: var(--header-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+@media (max-width: 980px) {
+  .hero--3d .hero__track { padding-bottom: min(80vw, 440px); }   /* open space where the scene shows below the copy */
+}
+@media (min-width: 981px) {
+  .hero--3d { padding-top: 0; }
+  .hero--3d .hero__inner { padding-top: clamp(24px, 5vh, 72px); min-height: calc(100svh - var(--header-h)); }
+  .hero--3d .fig { align-self: end; padding-bottom: 36px; }
+  .hero--3d .hero__scene::after {
+    background:
+      linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 30%, transparent 56%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 14%);
+  }
+  .hero--3d.hero--tour .hero__track { height: calc(100svh - var(--header-h) + 8 * 60svh); }
+  .hero--3d.hero--tour .hero__inner { top: var(--header-h); }
+  .hero--3d.hero--tour .hero__scene {
+    inset: auto; position: sticky; top: var(--header-h);
+    height: calc(100svh - var(--header-h)); margin-bottom: calc(var(--header-h) - 100svh);
+  }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {

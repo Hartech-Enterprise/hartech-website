@@ -7,6 +7,8 @@
       Desktop: the hero stays in place and the story follows the scroll (scroll back up to rewind it).
       Phones: the story plays once by itself when the drawing comes into view.
       Each element's part is set in the markup: data-fx (what it does) and data-at (when, as scroll progress 0-1).
+      When the browser has WebGL, the same story plays as a 3D background instead (js/hero3d.js, loaded on demand);
+      this file still works out the progress and lights up the legend / headline for each part.
    3. Solution tiles' background icons drift at a different speed (parallax).
    Reveal variants for the other sections live in css/styles.css ("Scroll effects").
    Everything is skipped when the visitor prefers reduced motion (the drawing then shows the building). */
@@ -19,6 +21,12 @@
   var hero = document.querySelector(".hero");
   var svg = hero && hero.querySelector(".fig__stage svg");
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  // 3D background (js/hero3d.js) when the browser has WebGL; otherwise the SVG drawing tells the story.
+  var sceneHost = hero && hero.querySelector(".hero__scene");
+  var use3d = !!sceneHost && (function () {
+    try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
+  })();
+  var scene3d = null;
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -133,7 +141,14 @@
     each(legend, function (l, k) { l.classList.toggle("is-active", !!st && k === st.legend); });
   }
 
+  var lastP = 0;
   function render(p) {
+    lastP = p;
+    if (use3d) {
+      if (scene3d) scene3d.setProgress(p);
+      setStage(stageOf(p));
+      return;
+    }
     var v = camAt(p);
     svg.setAttribute("viewBox", [v.x, v.y, v.w, v.h].map(function (n) { return n.toFixed(2); }).join(" "));
     // The sun stays in the top-right corner at the same size, wherever the camera goes.
@@ -182,7 +197,20 @@
       played = true;
       io.disconnect();
       play();
-    }, { threshold: .4 }).observe(svg);
+    }, { threshold: .4 }).observe(use3d ? sceneHost : svg);
+  }
+
+  if (use3d) {
+    hero.classList.add("hero--3d");
+    import(new URL("js/hero3d.js", document.baseURI).href).then(function (m) {
+      scene3d = m.createHeroScene(sceneHost);
+      scene3d.setProgress(lastP);
+    }).catch(function () {   // 3D failed to start: fall back to the SVG drawing
+      use3d = false;
+      hero.classList.remove("hero--3d");
+      sceneHost.textContent = "";
+      render(lastP);
+    });
   }
 
   /* ---------- 3. Parallax on the solution tiles' background icons ---------- */
