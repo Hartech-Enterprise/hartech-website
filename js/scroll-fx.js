@@ -4,8 +4,10 @@
         homes get solar panels and light up -> the power line runs to the office building, which gets panels too
         -> cameras go up and pick up a car -> the camera dives through a window to the computers inside
         -> at the warehouse the boxes are loaded and the truck drives off past the building and the homes.
-      Desktop: the hero stays in place and the story follows the scroll (scroll back up to rewind it).
-      Phones: the story plays once by itself when the drawing comes into view.
+      The story follows the scroll on every screen size (scroll back up to rewind it):
+        Desktop: the whole hero stays in place while the story plays.
+        Phones/tablets (980px and narrower): the headline scrolls away first, then the scene stays pinned
+        (3D: full screen with the legend at the bottom; drawing: the figure card under the header) while the story plays.
       Each element's part is set in the markup: data-fx (what it does) and data-at (when, as scroll progress 0-1).
       When the browser has WebGL, the same story plays as a 3D background instead (js/hero3d.js, loaded on demand);
       this file still works out the progress and lights up the legend / headline for each part.
@@ -144,6 +146,7 @@
   var lastP = 0;
   function render(p) {
     lastP = p;
+    hero.classList.toggle("is-playing", p > .03);   // phones: the pinned scene and legend show once the story starts
     if (use3d) {
       if (scene3d) scene3d.setProgress(p);
       setStage(stageOf(p));
@@ -157,47 +160,53 @@
     setStage(stageOf(p));
   }
 
-  // Desktop: the story follows the scroll, eased so wheel steps glide.
-  var tourOn = false, shown = 0, target = 0, gliding = false;
+  // The story follows the scroll, eased so wheel steps and touch flicks glide.
+  // mode: "desk" (whole hero pinned) or "mob" (headline scrolls away, then the scene is pinned); "" = off.
+  var copy = hero && hero.querySelector(".hero__copy");
+  var figEl = hero && hero.querySelector(".fig");
+  var tourOn = false, mode = "", shown = 0, target = 0, gliding = false;
   function glide() {
     var d = target - shown;
     shown = Math.abs(d) < .0004 ? target : shown + d * .12;
     render(shown);
     if (shown !== target) requestAnimationFrame(glide); else gliding = false;
   }
+  function progressDesk() {
+    var travel = track.offsetHeight - inner.offsetHeight;
+    if (travel <= 0) return null;
+    var top = parseFloat(getComputedStyle(inner).top) || (header ? header.offsetHeight : 72);
+    return (top - track.getBoundingClientRect().top) / travel;
+  }
+  function progressMob() {
+    var vh = window.innerHeight, tb = track.getBoundingClientRect().bottom;
+    if (use3d) {
+      // Starts once the headline is mostly off screen (its bottom 30% down the screen),
+      // ends when the pinned scene lets go (bottom of the hero reaches the bottom of the screen).
+      var cb = copy.getBoundingClientRect().bottom;
+      var span = tb - cb - .7 * vh;
+      return span > 0 ? (.3 * vh - cb) / span : null;
+    }
+    // Drawing: the figure card is pinned under the header while the spacer after it scrolls by.
+    var room = parseFloat(getComputedStyle(track, "::after").height) || 0;
+    if (room <= 0) return null;
+    var stick = parseFloat(getComputedStyle(figEl).top) || 0;
+    return (stick + figEl.offsetHeight + room - tb) / room;
+  }
   function updateTour() {
     if (!tourOn) return;
-    var travel = track.offsetHeight - inner.offsetHeight;
-    if (travel <= 0) return;
-    var top = parseFloat(getComputedStyle(inner).top) || (header ? header.offsetHeight : 72);
-    target = clamp((top - track.getBoundingClientRect().top) / travel, 0, 1);
+    var p = mode === "desk" ? progressDesk() : progressMob();
+    if (p == null) return;
+    target = clamp(p, 0, 1);
     if (!gliding && target !== shown) { gliding = true; requestAnimationFrame(glide); }
   }
-  function setTour(on) {
-    if (!svg || !inner || on === tourOn) return;
-    tourOn = on;
-    hero.classList.toggle("hero--tour", on);
-    if (on) { shown = target = 0; render(0); } else { stopPlay(); render(1); }
-  }
-
-  // Phones: play the story once when the drawing comes into view.
-  var PLAY_MS = 16000, playing = 0, played = false;
-  function stopPlay() { if (playing) cancelAnimationFrame(playing); playing = 0; }
-  function play() {
-    var start = performance.now();
-    (function step(now) {
-      var p = clamp((now - start) / PLAY_MS, 0, 1);
-      render(p);
-      playing = p < 1 && !tourOn ? requestAnimationFrame(step) : 0;
-    })(start);
-  }
-  if (svg && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries, io) {
-      if (tourOn || played || !entries[0].isIntersecting) return;
-      played = true;
-      io.disconnect();
-      play();
-    }, { threshold: .4 }).observe(use3d ? sceneHost : svg);
+  function setTour(m) {
+    if (!svg || !inner || !copy || !figEl || m === mode) return;
+    mode = m;
+    tourOn = !!m;
+    hero.classList.toggle("hero--tour", m === "desk");
+    hero.classList.toggle("hero--mtour", m === "mob");
+    shown = target = 0;
+    render(0);
   }
 
   if (use3d) {
@@ -229,8 +238,9 @@
   function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
 
   if (svg) render(0);
-  setTour(desktop.matches);
-  if (desktop.addEventListener) desktop.addEventListener("change", function (e) { setTour(e.matches); queue(); });
+  function pickMode() { return desktop.matches ? "desk" : "mob"; }
+  setTour(pickMode());
+  if (desktop.addEventListener) desktop.addEventListener("change", function () { setTour(pickMode()); queue(); });
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
   frame();

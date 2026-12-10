@@ -106,7 +106,8 @@
     if (reduceMotion) { el.textContent = target.toLocaleString(); return; }
     var start = performance.now();
     (function step(now) {
-      var p = Math.min((now - start) / 1600, 1);
+      // A frame's timestamp can be a little earlier than `start`; clamp so the number never shows negative.
+      var p = Math.min(Math.max((now - start) / 1600, 0), 1);
       el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
       if (p < 1) requestAnimationFrame(step);
     })(start);

@@ -1093,3 +1093,49 @@ p { margin: 0 0 1em; }
   .logo__text { font-size: 16px; }
   .logo__text small { letter-spacing: .3em; }
 }
+/* ---------- Hero scroll story on phones and tablets (js/scroll-fx.js adds .hero--mtour) ----------
+   The headline scrolls away first; then the scene is pinned while the story plays with the scroll. */
+@media (max-width: 980px) {
+  .hero--mtour { overflow: clip; }                    /* overflow: hidden would stop the scene from sticking */
+  .hero--mtour .hero__inner { display: contents; }   /* lets the scene and figure stick for the whole hero, not just the headline */
+  .hero--mtour .hero__copy, .hero--mtour .fig { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+
+  /* 3D: the scene fills the screen under the header; the legend is pinned to the bottom */
+  .hero--3d.hero--mtour .hero__track { padding-bottom: 0; }
+  .hero--3d.hero--mtour .hero__scene {
+    position: sticky; inset: auto; top: var(--header-h);
+    height: calc(100svh - var(--header-h));   /* takes up its height so it lets go exactly when the story ends */
+    opacity: 0; transition: opacity .6s var(--ease);
+  }
+  .hero--3d.hero--mtour .hero__scene::after { background: linear-gradient(180deg, var(--bg) 0%, transparent 16%); }
+  .hero--3d.hero--mtour.is-playing .hero__scene { opacity: 1; }
+  .hero--3d.hero--mtour .hero__copy { position: relative; z-index: 1; margin-top: calc(var(--header-h) - 100svh); }   /* the headline sits over the (still hidden) scene */
+  .hero--3d.hero--mtour .fig {
+    position: sticky; bottom: 76px; z-index: 2; margin-top: 340svh;   /* clear of the back-to-top button */   /* margin = how long the story lasts */
+    opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s linear .4s;
+  }
+  .hero--3d.hero--mtour.is-playing .fig { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
+
+  /* Drawing (no 3D): the figure card is pinned under the header while the spacer after it scrolls by */
+  .hero--mtour:not(.hero--3d) .fig {
+    position: sticky; top: calc(var(--header-h) + 12px); z-index: 1; margin-top: 40px;
+    max-width: min(560px, calc((100svh - var(--header-h) - 96px) * 1.13));   /* the whole card fits on screen, even sideways */
+  }
+  /* The pinned card is always shown (it is the story), so it skips the fade-in used elsewhere */
+  .hero--mtour:not(.hero--3d) .fig.reveal, .hero--tour .fig.reveal { opacity: 1; transform: none; }
+  .hero--mtour .fig.reveal { transform: none; }
+  /* Pinned card: drop the caption line and keep the legend on one row to give the drawing the room */
+  .hero--mtour:not(.hero--3d) .fig__head { display: none; }
+  .hero--mtour:not(.hero--3d) .fig__legend { grid-template-columns: repeat(4, auto); gap: 6px 10px; font-size: 10.5px; padding-top: 10px; }
+  .hero--mtour:not(.hero--3d) .hero__track::after { content: ""; display: block; height: 300svh; }
+}
+@media (max-width: 480px) {
+  .hero--mtour:not(.hero--3d) .fig__legend { grid-template-columns: 1fr 1fr; }
+}
+/* Phones held sideways (short screens): give the story all the height there is */
+@media (max-width: 980px) and (max-height: 500px) {
+  .hero--mtour:not(.hero--3d) .fig__legend { display: none; }
+  .hero--mtour:not(.hero--3d) .fig { max-width: calc((100svh - var(--header-h) - 44px) * 1.13); }
+  .hero--3d.hero--mtour .fig { bottom: 12px; width: auto; max-width: 520px; margin-left: 24px; margin-right: auto; }
+  .hero--3d.hero--mtour .fig__legend { grid-template-columns: repeat(4, auto); gap: 4px 14px; padding: 8px 12px; font-size: 10.5px; }
+}
