@@ -613,6 +613,7 @@ p { margin: 0 0 1em; }
   .hero--3d { padding-top: 0; }
   .hero--3d .hero__inner { padding-top: clamp(24px, 5vh, 72px); min-height: calc(100svh - var(--header-h)); }
   .hero--3d .fig { align-self: end; padding-bottom: 36px; }
+  .hero--3d .hero__copy { padding-bottom: clamp(64px, 16vh, 180px); }   /* sit the headline a bit above the middle, clear of the legend */
   .hero--3d .hero__scene::after {
     background:
       linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 30%, transparent 56%),
