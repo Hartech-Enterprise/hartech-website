@@ -552,13 +552,12 @@ p { margin: 0 0 1em; }
 /* Hero drawing draws itself on load */
 .fig svg.is-drawing .sc-draw * { fill-opacity: 0; }
 .fig svg.is-drawing.is-drawn .sc-draw * { fill-opacity: 1; transition: fill-opacity .9s var(--ease) .9s; }
-/* Hero scroll story (desktop): the hero stays in place while the scene plays as you scroll */
-.hero--tour { overflow: clip; }
-.hero--tour .hero__track { height: calc(100svh - var(--header-h) - clamp(24px, 5vh, 72px) - 24px + 8 * 60svh); }
-.hero--tour .hero__inner { position: sticky; top: calc(var(--header-h) + clamp(24px, 5vh, 72px)); }
-.hero .hero__line, .hero .fig__legend li { transition: opacity .5s var(--ease); }
+/* Hero story plays on a loop like a background video (js/scroll-fx.js); the legend lights up the current part */
+.hero .fig__legend li { transition: opacity .5s var(--ease); }
 .hero.is-zoomed .fig__legend li:not(.is-active) { opacity: .35; }
-.hero--tour.is-zoomed .hero__line:not(.is-active) { opacity: .22; }
+/* Between loops the picture fades out and back in, like a looping video */
+.hero__scene canvas, .fig__stage svg { transition: opacity .7s var(--ease); }
+.hero.is-looping .hero__scene canvas, .hero.is-looping .fig__stage svg { opacity: 0; }
 /* 3D background (js/hero3d.js): fills the hero behind the copy; the figure card shrinks to its legend */
 .hero__scene { display: none; }
 .hero--3d .hero__track { position: relative; }
@@ -569,15 +568,43 @@ p { margin: 0 0 1em; }
   background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 42%, transparent 70%);
 }
 .hero--3d .hero__inner { z-index: 1; }
-.hero--3d:not(.hero--tour) .hero__inner { position: relative; }
+.hero--3d .hero__inner { position: relative; }
 .hero--3d .fig { background: none; box-shadow: none; border: 0; padding: 0; }
+.hero--3d .fig.reveal { opacity: 1; transform: none; }   /* the legend is part of the first screen: no fade-in needed */
 .hero--3d .fig__head, .hero--3d .fig__stage { display: none; }
 .hero--3d .fig__legend {
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 16px;
   background: var(--header-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+/* Phones and tablets: the first screen is the headline over the playing scene, legend along the bottom */
 @media (max-width: 980px) {
-  .hero--3d .hero__track { padding-bottom: min(80vw, 440px); }   /* open space where the scene shows below the copy */
+  .hero.hero--3d { padding-top: 0; }   /* beats the general phone padding further down */
+  .hero--3d .hero__inner {
+    min-height: calc(100svh - var(--header-h)); padding: clamp(24px, 4svh, 48px) 0 96px;   /* bottom room for the legend */
+    align-content: start;
+  }
+  .hero--3d .fig { position: absolute; left: 0; right: 0; bottom: 18px; }   /* legend sits along the bottom of the first screen */
+}
+@media (max-width: 980px) and (max-height: 700px) {
+  /* Short screens: the headline covers more of the scene, so fade the scene further down behind it */
+  .hero--3d .hero__scene::after {
+    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 90%, transparent) 60%, transparent 92%);
+  }
+  /* ...and the legend follows the buttons instead of sitting off the bottom of the screen */
+  .hero--3d .hero__inner { padding-bottom: 24px; }
+  .hero--3d .fig { position: static; margin-top: 8px; }
+  .hero--3d .hero__scene::after {
+    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 40%, transparent 68%);
+  }
+}
+@media (max-width: 640px) {
+  /* A tighter headline so the scene has room on the first screen */
+  .hero--3d .hero__line em { display: none; }   /* the legend already names the four parts */
+  .hero--3d .tag { margin-bottom: 18px; }
+  .hero--3d .hero__title { margin-bottom: 18px; }
+  .hero--3d .lead { font-size: 1rem; }
+  .hero--3d .hero__cta { margin-top: 20px; }
+  .hero--3d .hero__cta .btn { padding-inline: 18px; }
 }
 @media (min-width: 981px) {
   .hero--3d { padding-top: 0; }
@@ -587,12 +614,6 @@ p { margin: 0 0 1em; }
     background:
       linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 30%, transparent 56%),
       linear-gradient(0deg, var(--bg) 0%, transparent 14%);
-  }
-  .hero--3d.hero--tour .hero__track { height: calc(100svh - var(--header-h) + 8 * 60svh); }
-  .hero--3d.hero--tour .hero__inner { top: var(--header-h); }
-  .hero--3d.hero--tour .hero__scene {
-    inset: auto; position: sticky; top: var(--header-h);
-    height: calc(100svh - var(--header-h)); margin-bottom: calc(var(--header-h) - 100svh);
   }
 }
 
@@ -1092,50 +1113,4 @@ p { margin: 0 0 1em; }
   .logo img { width: 28px; height: 28px; }
   .logo__text { font-size: 16px; }
   .logo__text small { letter-spacing: .3em; }
-}
-/* ---------- Hero scroll story on phones and tablets (js/scroll-fx.js adds .hero--mtour) ----------
-   The headline scrolls away first; then the scene is pinned while the story plays with the scroll. */
-@media (max-width: 980px) {
-  .hero--mtour { overflow: clip; }                    /* overflow: hidden would stop the scene from sticking */
-  .hero--mtour .hero__inner { display: contents; }   /* lets the scene and figure stick for the whole hero, not just the headline */
-  .hero--mtour .hero__copy, .hero--mtour .fig { width: min(var(--container), 100% - 48px); margin-inline: auto; }
-
-  /* 3D: the scene fills the screen under the header; the legend is pinned to the bottom */
-  .hero--3d.hero--mtour .hero__track { padding-bottom: 0; }
-  .hero--3d.hero--mtour .hero__scene {
-    position: sticky; inset: auto; top: var(--header-h);
-    height: calc(100svh - var(--header-h));   /* takes up its height so it lets go exactly when the story ends */
-    opacity: 0; transition: opacity .6s var(--ease);
-  }
-  .hero--3d.hero--mtour .hero__scene::after { background: linear-gradient(180deg, var(--bg) 0%, transparent 16%); }
-  .hero--3d.hero--mtour.is-playing .hero__scene { opacity: 1; }
-  .hero--3d.hero--mtour .hero__copy { position: relative; z-index: 1; margin-top: calc(var(--header-h) - 100svh); }   /* the headline sits over the (still hidden) scene */
-  .hero--3d.hero--mtour .fig {
-    position: sticky; bottom: 76px; z-index: 2; margin-top: 340svh;   /* clear of the back-to-top button */   /* margin = how long the story lasts */
-    opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s linear .4s;
-  }
-  .hero--3d.hero--mtour.is-playing .fig { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
-
-  /* Drawing (no 3D): the figure card is pinned under the header while the spacer after it scrolls by */
-  .hero--mtour:not(.hero--3d) .fig {
-    position: sticky; top: calc(var(--header-h) + 12px); z-index: 1; margin-top: 40px;
-    max-width: min(560px, calc((100svh - var(--header-h) - 96px) * 1.13));   /* the whole card fits on screen, even sideways */
-  }
-  /* The pinned card is always shown (it is the story), so it skips the fade-in used elsewhere */
-  .hero--mtour:not(.hero--3d) .fig.reveal, .hero--tour .fig.reveal { opacity: 1; transform: none; }
-  .hero--mtour .fig.reveal { transform: none; }
-  /* Pinned card: drop the caption line and keep the legend on one row to give the drawing the room */
-  .hero--mtour:not(.hero--3d) .fig__head { display: none; }
-  .hero--mtour:not(.hero--3d) .fig__legend { grid-template-columns: repeat(4, auto); gap: 6px 10px; font-size: 10.5px; padding-top: 10px; }
-  .hero--mtour:not(.hero--3d) .hero__track::after { content: ""; display: block; height: 300svh; }
-}
-@media (max-width: 480px) {
-  .hero--mtour:not(.hero--3d) .fig__legend { grid-template-columns: 1fr 1fr; }
-}
-/* Phones held sideways (short screens): give the story all the height there is */
-@media (max-width: 980px) and (max-height: 500px) {
-  .hero--mtour:not(.hero--3d) .fig__legend { display: none; }
-  .hero--mtour:not(.hero--3d) .fig { max-width: calc((100svh - var(--header-h) - 44px) * 1.13); }
-  .hero--3d.hero--mtour .fig { bottom: 12px; width: auto; max-width: 520px; margin-left: 24px; margin-right: auto; }
-  .hero--3d.hero--mtour .fig__legend { grid-template-columns: repeat(4, auto); gap: 4px 14px; padding: 8px 12px; font-size: 10.5px; }
 }
