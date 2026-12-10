@@ -539,6 +539,41 @@ p { margin: 0 0 1em; }
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
 
+/* ---------- Scroll effects (js/scroll-fx.js; skipped with reduced motion) ---------- */
+/* Reveal variants: each block enters in its own way */
+.cat-card.reveal:not(.is-in) { transform: translateY(28px) scale(.94); }
+.tile.reveal:not(.is-in) { transform: translateY(48px); }
+.ind.reveal:not(.is-in) { transform: translateX(-36px); }
+.adv__item.reveal:not(.is-in) { transform: translateY(36px); }
+/* Section titles rise out of a mask */
+.sec-head.reveal h2 {
+  clip-path: polygon(-5% -20%, 105% -20%, 105% 130%, -5% 130%);
+  transition: clip-path 1s var(--ease) .12s, transform 1s var(--ease) .12s;
+}
+.sec-head.reveal:not(.is-in) h2 { clip-path: polygon(-5% 130%, 105% 130%, 105% 130%, -5% 130%); transform: translateY(24px); }
+/* About: highlighter sweeps across the marked words */
+.about__copy.reveal .statement mark { background-repeat: no-repeat; background-size: 100% 100%; transition: background-size 1.2s var(--ease) .5s; }
+.about__copy.reveal:not(.is-in) .statement mark { background-size: 0% 100%; }
+/* Hero drawing draws itself on load */
+.fig svg.is-drawing * { fill-opacity: 0; }
+.fig svg.is-drawing.is-drawn * { fill-opacity: 1; transition: fill-opacity .9s var(--ease) .9s; }
+.fig svg.is-drawing.is-drawn .s-cone { fill-opacity: .13; }
+/* Hero scroll tour (desktop): the hero stays in place while the drawing zooms to each system */
+.fig__zoom { position: relative; }
+.hero--tour { overflow: clip; }
+.hero--tour .hero__track { height: calc(100svh - var(--header-h) - clamp(24px, 5vh, 72px) - 24px + 5 * 55svh); }
+.hero--tour .hero__inner { position: sticky; top: calc(var(--header-h) + clamp(24px, 5vh, 72px)); }
+.hero--tour .fig__stage { overflow: hidden; }
+.hero--tour .fig__zoom { transform-origin: 0 0; transition: transform 1.1s var(--ease); }
+.hero--tour .pin { transform: translate(-50%, -50%) scale(var(--pin-s, 1)); transition: transform 1.1s var(--ease), opacity .4s; }
+.hero--tour .pin.is-active .pin__dot { transform: scale(1.15); }
+.hero--tour .pin.is-active .pin__tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.hero--tour .pin--sec.is-active .pin__tip, .hero--tour .pin--dist.is-active .pin__tip { transform: none; }
+.hero--tour .hero__line, .hero--tour .fig__legend li { transition: opacity .5s var(--ease); }
+.hero--tour.is-zoomed .pin:not(.is-active),
+.hero--tour.is-zoomed .fig__legend li:not(.is-active) { opacity: .35; }
+.hero--tour.is-zoomed .hero__line:not(.is-active) { opacity: .22; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .nav__list > li > a, .nav__toggle { padding: 10px 8px; font-size: 14px; }
@@ -926,7 +961,8 @@ p { margin: 0 0 1em; }
 .cat-item.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .cat-item__n { font-size: 12.5px; color: var(--muted); }
 .cat-item.is-active .cat-item__n { color: var(--accent); }
-.brand-list { max-height: 260px; }
+/* No scroll box inside the sidebar: the sidebar itself scrolls (desktop) or the drawer does (mobile) */
+.brand-list { max-height: none; overflow: visible; padding-right: 0; }
 .check { padding: 5px 10px; font-size: 14px; color: var(--text); }
 .check__n { font-family: inherit; font-size: 12.5px; }
 .link-btn { justify-self: start; background: none; border: 0; padding: 0 10px; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -951,10 +987,26 @@ p { margin: 0 0 1em; }
 .bulk-bar p { margin: 0; flex: 1; font-size: 14.5px; }
 .bulk-bar strong { color: var(--ink); }
 
+/* Desktop: the sidebar fits the window and scrolls on its own, independent of the product grid */
+@media (min-width: 981px) {
+  .shop__filters {
+    max-height: calc(100vh - var(--header-h) - 40px); max-height: calc(100svh - var(--header-h) - 40px);
+    overflow-y: auto; overscroll-behavior: contain; align-content: start;
+    margin-right: -10px; padding-right: 10px;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  }
+  .shop__filters::-webkit-scrollbar { width: 6px; }
+  .shop__filters::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .shop__filters:hover::-webkit-scrollbar-thumb { background: var(--muted); }
+}
+/* "Clear all filters" stays reachable at the bottom of the scrolling sidebar/drawer */
+.shop__filters #clearFilters { position: sticky; bottom: 0; justify-self: stretch; text-align: left; padding: 12px 10px; background: var(--bg); border-top: 1px solid var(--line); }
+
 @media (max-width: 980px) {
   .show-md-flex { display: flex !important; }
   .shop__layout { grid-template-columns: 1fr; padding-top: 20px; }
-  .shop__filters { width: min(320px, 88vw); }
+  /* stretch: with align-self:start the fixed drawer grows to its content height and can't scroll */
+  .shop__filters { width: min(320px, 88vw); align-self: stretch; overscroll-behavior: contain; }
 }
 @media (max-width: 640px) {
   .shop-head { padding: 22px 0 18px; }

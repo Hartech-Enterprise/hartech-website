@@ -134,6 +134,8 @@
 <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero">
+      <!-- hero__track gives the desktop scroll tour (js/scroll-fx.js) room to scroll while hero__inner stays in place -->
+      <div class="hero__track">
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="tag reveal"><span class="tag__dot"></span>Smart infrastructure · Philippines</p>
@@ -154,6 +156,7 @@
           <figcaption class="fig__head mono"><span>Fig. 01 // One site · four systems</span><span class="hide-sm">Hartech-engineered</span></figcaption>
 
           <div class="fig__stage">
+            <div class="fig__zoom">
             <svg viewBox="0 0 520 460" role="img" aria-labelledby="figTitle">
               <title id="figTitle">Illustration of a building equipped by Hartech: a server room, a CCTV camera over the parking area, rooftop solar panels feeding an EV charger, and a warehouse.</title>
 
@@ -244,6 +247,7 @@
             <a class="pin pin--sec" href="#solutions"><span class="pin__dot mono">02</span><span class="pin__tip"><strong>Security</strong>CCTV, access control and 24/7 monitoring</span></a>
             <a class="pin pin--it" href="#solutions"><span class="pin__dot mono">01</span><span class="pin__tip"><strong>Enterprise IT</strong>Servers, networking and managed IT</span></a>
             <a class="pin pin--dist" href="#solutions"><span class="pin__dot mono">04</span><span class="pin__tip"><strong>Distribution</strong>Wholesale supply and dealer network</span></a>
+            </div>
           </div>
 
           <ul class="fig__legend mono">
@@ -253,6 +257,7 @@
             <li><span>04</span>Distribution</li>
           </ul>
         </figure>
+      </div>
       </div>
 
       <div class="container">
@@ -589,5 +594,6 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/catalog.js" defer></script>
+  <script src="js/scroll-fx.js" defer></script>
 </body>
 </html>
