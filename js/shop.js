@@ -5,7 +5,7 @@
   var PAGE = 24;
 
   var grid = document.getElementById("grid");
-  var chips = document.getElementById("catChips");
+  var catList = document.getElementById("catList");
   var brandList = document.getElementById("brandList");
   var q = document.getElementById("q");
   var sortSel = document.getElementById("sort");
@@ -26,8 +26,8 @@
     shown: PAGE
   };
 
-  document.getElementById("statProducts").textContent = all.length;
-  document.getElementById("statBrands").textContent = Object.keys(all.reduce(function (m, p) { m[p.brand] = 1; return m; }, {})).length;
+  var brandCount = Object.keys(all.reduce(function (m, p) { m[p.brand] = 1; return m; }, {})).length;
+  document.getElementById("shopSummary").textContent = all.length + " products from " + brandCount + " brands";
 
   function syncUrl() {
     var p = new URLSearchParams();
@@ -72,19 +72,18 @@
     return l;
   }
 
-  /* ---------- Category chips ---------- */
+  /* ---------- Category list (sidebar) ---------- */
   function renderChips() {
     var base = filtered("cat");
-    chips.textContent = "";
+    catList.textContent = "";
     var make = function (key, label, iconId, n) {
-      var b = H.el("button", "chip" + (state.cat === key ? " is-active" : ""));
+      var b = H.el("button", "cat-item" + (state.cat === key ? " is-active" : ""));
       b.type = "button";
       b.setAttribute("aria-pressed", String(state.cat === key));
-      if (iconId) b.appendChild(H.icon(iconId, "i--sm"));
       b.appendChild(H.el("span", null, label));
-      b.appendChild(H.el("span", "chip__n mono", String(n)));
+      b.appendChild(H.el("span", "cat-item__n", String(n)));
       b.addEventListener("click", function () { state.cat = key; state.brands = []; state.shown = PAGE; update(); });
-      chips.appendChild(b);
+      catList.appendChild(b);
     };
     make("", "All products", null, base.length);
     H.ORDER.forEach(function (k) {
