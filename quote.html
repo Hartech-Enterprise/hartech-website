@@ -74,10 +74,14 @@
               </div>
             </div>
           </li>
-          <li class="has-mega">
+          <li class="has-mega has-mega--drop">
             <button class="nav__toggle active" aria-expanded="false" aria-controls="mega-products" data-nav="shop">Shop Now <svg class="i i--sm"><use href="#i-chevron"/></svg></button>
-            <div class="mega" id="mega-products">
-              <div class="mega__grid mega__grid--products">
+            <div class="mega mega--drop" id="mega-products">
+              <div class="drop">
+                <div class="drop__head">
+                  <span class="drop__label mono">Shop by category</span>
+                  <a href="shop.html" class="drop__all">View all products <svg class="i i--sm"><use href="#i-arrow"/></svg></a>
+                </div>
                 <div class="mega__cats">
                   <a class="mega__cat" href="shop.html?cat=security"><svg class="i"><use href="#i-cctv"/></svg><span><strong>CCTV &amp; Security</strong><small>IP cameras, recorders, smart cams</small></span></a>
                   <a class="mega__cat" href="shop.html?cat=networking"><svg class="i"><use href="#i-wifi"/></svg><span><strong>Networking</strong><small>Wi-Fi routers &amp; mesh systems</small></span></a>
@@ -88,12 +92,10 @@
                   <a class="mega__cat" href="shop.html?cat=creator"><svg class="i"><use href="#i-mic"/></svg><span><strong>Mics &amp; Cameras</strong><small>Microphones, action cameras</small></span></a>
                   <a class="mega__cat" href="shop.html?cat=peripherals"><svg class="i"><use href="#i-mouse"/></svg><span><strong>Peripherals</strong><small>Mice, keyboards, webcams</small></span></a>
                 </div>
-                <a href="shop.html" class="mega__promo">
-                  <span class="mono mega__promo-tag">Shop now</span>
-                  <strong>Browse the full catalog</strong>
-                  <span>Genuine products from trusted brands. Add items to your quote cart for business pricing.</span>
-                  <span class="link-arrow">Shop all products <svg class="i i--sm"><use href="#i-arrow"/></svg></span>
-                </a>
+                <div class="drop__foot">
+                  <span>Genuine products · business pricing on request</span>
+                  <a href="quote.html" class="drop__quote"><svg class="i i--sm"><use href="#i-clipboard"/></svg>Your quote cart</a>
+                </div>
               </div>
             </div>
           </li>
