@@ -56,6 +56,10 @@ foreach ($page in Get-ChildItem (Join-Path $root "src\pages") -Filter *.html) {
     })
   }
 
+  # Same policy as _headers, minus what a <meta> tag can't carry (frame-ancestors).
+  # Hosts that ignore _headers (GitHub Pages) still get this; keep the two in step.
+  $csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
   $scriptTags = (@("js/main.js") + $scripts | ForEach-Object { "  <script src=`"$_`" defer></script>" }) -join "`n"
 
   $html = @"
@@ -64,6 +68,7 @@ foreach ($page in Get-ChildItem (Join-Path $root "src\pages") -Filter *.html) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="$csp" />
   <title>$(Encode-Attr $title)</title>
   <meta name="description" content="$(Encode-Attr $desc)" />
   <meta name="theme-color" content="#f3f6fa" id="themeColor" />
