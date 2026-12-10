@@ -111,6 +111,10 @@ p { margin: 0 0 1em; }
 ::selection { background: var(--accent); color: #fff; }
 
 .container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+@media (min-width: 981px) {
+  /* Laptops: more breathing room at the sides (about 48-80px each side) until the page reaches its full width */
+  .container { width: min(var(--container), 100% - clamp(96px, 8vw, 160px)); }
+}
 .mono { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; }
 .center-text { text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
