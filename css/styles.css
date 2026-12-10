@@ -290,7 +290,7 @@ p { margin: 0 0 1em; }
 .fig { margin: 0; border-radius: var(--radius-lg); background-color: var(--surface); box-shadow: var(--shadow); padding: 18px 20px 16px; color: var(--ink); }
 .fig__head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
 .fig__stage { position: relative; margin: 12px 0 8px; }
-.fig__stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig__stage svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .fig__legend { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px dashed var(--line); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 16px; font-size: 11.5px; color: var(--ink); text-transform: uppercase; letter-spacing: .06em; }
 .fig__legend li { display: flex; align-items: center; gap: 8px; }
 .fig__legend span { color: var(--accent); }
@@ -302,7 +302,7 @@ p { margin: 0 0 1em; }
 .s-line { fill: none; stroke-width: 1.6; stroke-opacity: .85; }
 .s-thin { fill: none; stroke-width: 1; stroke-opacity: .35; }
 .s-body { fill: var(--surface-2); stroke-width: 1.6; stroke-opacity: .85; }
-.s-glass rect, rect.s-glass { fill: var(--accent-soft); stroke-width: 1; stroke-opacity: .45; }
+.s-glass rect, rect.s-glass, path.s-glass { fill: var(--accent-soft); stroke-width: 1; stroke-opacity: .45; }
 .s-box { fill: rgba(255, 176, 32, .18); stroke-width: 1.2; stroke-opacity: .7; }
 .s-room { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .s-rack rect { fill: var(--surface); stroke-width: 1.3; stroke-opacity: .8; }
@@ -310,13 +310,14 @@ p { margin: 0 0 1em; }
 .s-led { fill: var(--green); animation: blink 1.8s steps(2, jump-none) infinite; }
 .s-panel polygon { fill: rgba(26, 143, 255, .18); stroke: var(--accent); stroke-width: 1.4; }
 .s-cam { fill: var(--surface); stroke-width: 1.4; }
-.s-cone { fill: var(--accent); fill-opacity: .13; transform-box: view-box; transform-origin: 378px 176px; animation: sweep 5s ease-in-out infinite alternate; }
+.s-cone { fill: var(--accent); fill-opacity: .13; transform-box: fill-box; transform-origin: 0 0; animation: sweep 5s ease-in-out infinite alternate; }
+.s-cone--l { transform-origin: 100% 0; }
 .s-screen { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
 .s-wheel { fill: var(--surface); stroke-width: 1.6; }
 .s-car { fill: var(--surface); }
 .s-amber, .s-rays { fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-linecap: round; }
 .s-amber-fill { fill: var(--amber); }
-.s-rays { transform-box: view-box; transform-origin: 455px 55px; animation: spin 30s linear infinite; }
+.s-rays { transform-box: fill-box; transform-origin: center; animation: spin 30s linear infinite; }
 .s-power { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 5 6; animation: dash 1.1s linear infinite; }
 .s-data { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 5; animation: dash 1.4s linear infinite reverse; }
 .s-signal { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; opacity: 0; animation: signal 2.4s ease-out infinite; }
@@ -327,33 +328,27 @@ p { margin: 0 0 1em; }
 @keyframes dash { to { stroke-dashoffset: -22; } }
 @keyframes signal { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
 
-/* Hotspot pins */
-.pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); }
-.pin--energy { left: 46%; top: 29%; }
-.pin--sec { left: 73.5%; top: 33%; }
-.pin--it { left: 46.5%; top: 62%; }
-.pin--dist { left: 20.2%; top: 80%; }
-.pin__dot {
-  position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; box-shadow: 0 0 0 5px var(--accent-soft);
-  transition: transform .25s var(--ease);
-}
-.pin__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); animation: ring 2.6s ease-out infinite; }
-.pin--energy .pin__dot { background: var(--amber); color: #0a1424; box-shadow: 0 0 0 5px rgba(255, 176, 32, .2); }
-.pin--energy .pin__dot::after { border-color: var(--amber); }
-.pin:hover .pin__dot, .pin:focus-visible .pin__dot { transform: scale(1.15); }
-@keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(2.1); opacity: 0; } }
-.pin__tip {
-  position: absolute; bottom: calc(100% + 12px); left: 50%; width: 210px; padding: 12px 14px;
-  background: var(--ink); color: var(--bg); border-radius: var(--radius); font-size: 13px; line-height: 1.45; box-shadow: var(--shadow);
-  opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .2s, transform .25s var(--ease), visibility .2s; pointer-events: none;
-}
-.pin__tip strong { display: block; font-size: 14px; margin-bottom: 2px; }
-.pin:hover .pin__tip, .pin:focus-visible .pin__tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.pin--sec .pin__tip { left: auto; right: -14px; transform: translateY(6px); }
-.pin--sec:hover .pin__tip, .pin--sec:focus-visible .pin__tip { transform: none; }
-.pin--dist .pin__tip { left: -14px; transform: translateY(6px); }
-.pin--dist:hover .pin__tip, .pin--dist:focus-visible .pin__tip { transform: none; }
+/* Scroll-story scene parts */
+.s-far { fill: none; stroke: currentColor; stroke-width: 1; stroke-opacity: .09; stroke-linejoin: round; }
+.s-cloud { fill: var(--surface-2); stroke: currentColor; stroke-width: 1; stroke-opacity: .25; }
+.s-lane { fill: none; stroke: currentColor; stroke-width: 1; stroke-opacity: .3; stroke-dasharray: 14 12; }
+.s-tree { fill: rgba(34, 197, 94, .14); stroke: var(--green); stroke-width: 1.4; stroke-opacity: .7; }
+.s-feed { fill: none; stroke: var(--amber); stroke-width: 2; stroke-opacity: .45; stroke-linecap: round; stroke-linejoin: round; }
+.s-lit { fill: rgba(255, 176, 32, .55); }
+.s-glow { fill: rgba(255, 176, 32, .16); }
+.s-dark { fill: var(--bg); stroke: currentColor; stroke-width: 1.2; stroke-opacity: .6; }
+.s-detect { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.s-rec { fill: #ef4444; animation: blink 1.2s steps(2, jump-none) infinite; }
+.s-logo { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; fill: var(--accent); }
+.s-roombg { fill: var(--surface-2); }
+.s-floor { fill: var(--surface); }
+.s-scr { fill: var(--surface); stroke: currentColor; stroke-width: 1.3; stroke-opacity: .85; stroke-linejoin: round; }
+.s-scr-on { fill: rgba(26, 143, 255, .28); stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: round; }
+.s-code { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; }
+.s-net { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-opacity: .5; stroke-linecap: round; stroke-linejoin: round; }
+.sc-room { opacity: 0; } /* only shown when the scroll story enters the building */
+.fig [data-fx="drop"], .fig [data-fx="pop"] { transform-box: fill-box; transform-origin: center; }
+.fig [data-fx="rollup"] { transform-box: fill-box; transform-origin: 50% 0; }
 
 /* Stats strip */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 80px 0 0; border-top: 1px solid var(--line); }
@@ -555,23 +550,14 @@ p { margin: 0 0 1em; }
 .about__copy.reveal .statement mark { background-repeat: no-repeat; background-size: 100% 100%; transition: background-size 1.2s var(--ease) .5s; }
 .about__copy.reveal:not(.is-in) .statement mark { background-size: 0% 100%; }
 /* Hero drawing draws itself on load */
-.fig svg.is-drawing * { fill-opacity: 0; }
-.fig svg.is-drawing.is-drawn * { fill-opacity: 1; transition: fill-opacity .9s var(--ease) .9s; }
-.fig svg.is-drawing.is-drawn .s-cone { fill-opacity: .13; }
-/* Hero scroll tour (desktop): the hero stays in place while the drawing zooms to each system */
-.fig__zoom { position: relative; }
+.fig svg.is-drawing .sc-draw * { fill-opacity: 0; }
+.fig svg.is-drawing.is-drawn .sc-draw * { fill-opacity: 1; transition: fill-opacity .9s var(--ease) .9s; }
+/* Hero scroll story (desktop): the hero stays in place while the scene plays as you scroll */
 .hero--tour { overflow: clip; }
-.hero--tour .hero__track { height: calc(100svh - var(--header-h) - clamp(24px, 5vh, 72px) - 24px + 5 * 55svh); }
+.hero--tour .hero__track { height: calc(100svh - var(--header-h) - clamp(24px, 5vh, 72px) - 24px + 8 * 60svh); }
 .hero--tour .hero__inner { position: sticky; top: calc(var(--header-h) + clamp(24px, 5vh, 72px)); }
-.hero--tour .fig__stage { overflow: hidden; }
-.hero--tour .fig__zoom { transform-origin: 0 0; transition: transform 1.1s var(--ease); }
-.hero--tour .pin { transform: translate(-50%, -50%) scale(var(--pin-s, 1)); transition: transform 1.1s var(--ease), opacity .4s; }
-.hero--tour .pin.is-active .pin__dot { transform: scale(1.15); }
-.hero--tour .pin.is-active .pin__tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.hero--tour .pin--sec.is-active .pin__tip, .hero--tour .pin--dist.is-active .pin__tip { transform: none; }
-.hero--tour .hero__line, .hero--tour .fig__legend li { transition: opacity .5s var(--ease); }
-.hero--tour.is-zoomed .pin:not(.is-active),
-.hero--tour.is-zoomed .fig__legend li:not(.is-active) { opacity: .35; }
+.hero .hero__line, .hero .fig__legend li { transition: opacity .5s var(--ease); }
+.hero.is-zoomed .fig__legend li:not(.is-active) { opacity: .35; }
 .hero--tour.is-zoomed .hero__line:not(.is-active) { opacity: .22; }
 
 /* ---------- Responsive ---------- */
@@ -625,8 +611,6 @@ p { margin: 0 0 1em; }
   .hero__title { line-height: 1; }
   .fig { padding: 14px 14px 12px; }
   .fig__legend { grid-template-columns: 1fr 1fr; }
-  .pin__dot { width: 26px; height: 26px; font-size: 10px; }
-  .pin__tip { display: none; } /* small screens use the legend instead */
   .stats > div { padding-right: 12px; }
   .stats > div + div { padding-left: 16px; }
   .stats > div:nth-child(3) { padding-left: 0; }

@@ -157,98 +157,204 @@
           <figcaption class="fig__head mono"><span>Fig. 01 // One site · four systems</span><span class="hide-sm">Hartech-engineered</span></figcaption>
 
           <div class="fig__stage">
-            <div class="fig__zoom">
-            <svg viewBox="0 0 520 460" role="img" aria-labelledby="figTitle">
-              <title id="figTitle">Illustration of a building equipped by Hartech: a server room, a CCTV camera over the parking area, rooftop solar panels feeding an EV charger, and a warehouse.</title>
+            <!-- Scroll story (js/scroll-fx.js): the camera (viewBox) travels across one wide scene.
+                 data-fx / data-at = what an element does and at which scroll progress (0 to 1). Without JS it shows the building. -->
+            <svg viewBox="480 -187 720 637" role="img" aria-labelledby="figTitle">
+              <title id="figTitle">Illustration: five homes with rooftop solar panels power an office building that also has solar panels and CCTV cameras; inside, computers connect to a server rack; a Hartech truck leaves a warehouse with deliveries.</title>
 
-              <!-- Sun -->
-              <g class="s-sun">
-                <circle cx="455" cy="55" r="16" class="s-amber-fill"/>
-                <g class="s-rays s-amber">
-                  <path d="M455 25v-8M455 85v8M425 55h-8M485 55h8M434 34l-6-6M476 76l6 6M434 76l-6 6M476 34l6-6"/>
-                </g>
+              <!-- Sun (kept in the top-right corner of the view by js/scroll-fx.js) -->
+              <g id="scSun" class="s-sun" transform="translate(1099 -98) scale(1.385)">
+                <circle r="16" class="s-amber-fill"/>
+                <g class="s-rays s-amber"><path d="M0 -30v-8M0 30v8M-30 0h-8M30 0h8M-21 -21l-6-6M21 21l6 6M-21 21l-6 6M21 -21l6-6"/></g>
               </g>
 
               <!-- Ground -->
-              <path class="s-line" d="M10 420H510"/>
-              <path class="s-thin" d="M20 432H120M150 432H330M360 432H500M60 444H200M260 444H460"/>
+              <path class="s-line" d="M-400 420H2000"/>
+              <path class="s-lane" d="M-400 440H2000"/>
+              <path class="s-thin" d="M-400 452H2000"/>
 
-              <!-- Warehouse annex (Distribution) -->
-              <rect x="40" y="290" width="130" height="130" class="s-body"/>
-              <path class="s-line" d="M34 290H170"/>
-              <rect x="70" y="336" width="70" height="84" class="s-glass"/>
-              <path class="s-thin" d="M70 346H140M70 356H140M70 366H140M70 376H140M70 386H140M70 396H140M70 406H140"/>
-              <rect x="46" y="402" width="18" height="18" class="s-box"/>
-              <rect x="49" y="386" width="14" height="16" class="s-box"/>
-              <rect x="146" y="404" width="16" height="16" class="s-box"/>
-              <path class="s-thin" d="M52 300H158"/>
+              <!-- Distant skyline and clouds -->
+              <path class="s-far" d="M-200 420V260H-160V222H-120V270H-80V200H-40V250H0V214H40V268H80V236H120V282H160V226H200V256H240V206H280V262H320V230H360V276H400V218H440V250H480V200H520V264H560V238H600V280H640V420"/>
+              <path class="s-cloud" d="M60 120q0-18 20-18q6-14 24-10q18-8 26 10q18 0 18 18ZM330 70q0-14 16-14q6-12 20-8q14-6 20 8q14 0 14 14ZM1210 100q0-16 18-16q6-12 22-8q16-8 22 8q16 0 16 16ZM1560 80q0-14 16-14q6-12 20-8q14-6 20 8q14 0 14 14Z"/>
 
-              <!-- Main tower -->
-              <rect x="170" y="150" width="190" height="270" class="s-body"/>
-              <path class="s-line" d="M164 150H366"/>
-              <path class="s-thin" d="M170 204H360M170 258H360M170 312H360M170 366H360"/>
-              <!-- Windows: floors 1, 2, 4 -->
-              <g class="s-glass">
-                <rect x="186" y="164" width="32" height="28"/><rect x="228" y="164" width="32" height="28"/><rect x="270" y="164" width="32" height="28"/><rect x="312" y="164" width="32" height="28"/>
-                <rect x="186" y="218" width="32" height="28"/><rect x="228" y="218" width="32" height="28"/><rect x="270" y="218" width="32" height="28"/><rect x="312" y="218" width="32" height="28"/>
-                <rect x="186" y="326" width="32" height="28"/><rect x="228" y="326" width="32" height="28"/><rect x="270" y="326" width="32" height="28"/><rect x="312" y="326" width="32" height="28"/>
-                <rect x="186" y="380" width="32" height="28"/><rect x="312" y="380" width="32" height="28"/>
+              <!-- Trees -->
+              <path class="s-line" d="M637 420V398M1250 420V394M1330 420V398"/>
+              <circle class="s-tree" cx="637" cy="384" r="15"/>
+              <circle class="s-tree" cx="1250" cy="378" r="18"/>
+              <circle class="s-tree" cx="1330" cy="384" r="14"/>
+
+              <!-- ===== 1. Five homes: panels drop onto each roof, power runs into each home, the windows light up ===== -->
+              <g class="sc-draw">
+                <polygon class="s-body" points="14,352 32,316 96,316 114,352"/><rect class="s-body" x="20" y="352" width="88" height="68"/><rect class="s-glass" x="30" y="380" width="18" height="40"/><rect class="s-glass" x="68" y="366" width="30" height="24"/>
+                <polygon class="s-body" points="134,352 152,316 216,316 234,352"/><rect class="s-body" x="140" y="352" width="88" height="68"/><rect class="s-glass" x="150" y="380" width="18" height="40"/><rect class="s-glass" x="188" y="366" width="30" height="24"/>
+                <polygon class="s-body" points="254,352 272,316 336,316 354,352"/><rect class="s-body" x="260" y="352" width="88" height="68"/><rect class="s-glass" x="270" y="380" width="18" height="40"/><rect class="s-glass" x="308" y="366" width="30" height="24"/>
+                <polygon class="s-body" points="374,352 392,316 456,316 474,352"/><rect class="s-body" x="380" y="352" width="88" height="68"/><rect class="s-glass" x="390" y="380" width="18" height="40"/><rect class="s-glass" x="428" y="366" width="30" height="24"/>
+                <polygon class="s-body" points="494,352 512,316 576,316 594,352"/><rect class="s-body" x="500" y="352" width="88" height="68"/><rect class="s-glass" x="510" y="380" width="18" height="40"/><rect class="s-glass" x="548" y="366" width="30" height="24"/>
               </g>
-              <!-- Entrance -->
-              <rect x="238" y="378" width="54" height="42" class="s-glass"/>
-              <path class="s-thin" d="M265 378V420"/>
+              <rect class="s-lit" data-fx="fade" data-at=".075 .095" x="68" y="366" width="30" height="24"/>
+              <rect class="s-lit" data-fx="fade" data-at=".093 .113" x="188" y="366" width="30" height="24"/>
+              <rect class="s-lit" data-fx="fade" data-at=".111 .131" x="308" y="366" width="30" height="24"/>
+              <rect class="s-lit" data-fx="fade" data-at=".129 .149" x="428" y="366" width="30" height="24"/>
+              <rect class="s-lit" data-fx="fade" data-at=".147 .167" x="548" y="366" width="30" height="24"/>
+              <path class="s-thin" d="M83 366V390M68 378H98M203 366V390M188 378H218M323 366V390M308 378H338M443 366V390M428 378H458M563 366V390M548 378H578"/>
 
-              <!-- Server room cutaway (Enterprise IT) -->
-              <rect x="172" y="260" width="186" height="50" class="s-room"/>
-              <g class="s-rack">
-                <rect x="186" y="266" width="22" height="40"/><rect x="216" y="266" width="22" height="40"/><rect x="246" y="266" width="22" height="40"/><rect x="276" y="266" width="22" height="40"/>
+              <g data-fx="drop" data-at=".03 .065"><g class="s-panel"><polygon points="34,346 40,322 62,322 56,346"/><polygon points="64,346 70,322 92,322 86,346"/></g><path class="s-thin" d="M37 334H59M67 334H89M51 322L45 346M81 322L75 346"/></g>
+              <g data-fx="drop" data-at=".048 .083"><g class="s-panel"><polygon points="154,346 160,322 182,322 176,346"/><polygon points="184,346 190,322 212,322 206,346"/></g><path class="s-thin" d="M157 334H179M187 334H209M171 322L165 346M201 322L195 346"/></g>
+              <g data-fx="drop" data-at=".066 .101"><g class="s-panel"><polygon points="274,346 280,322 302,322 296,346"/><polygon points="304,346 310,322 332,322 326,346"/></g><path class="s-thin" d="M277 334H299M307 334H329M291 322L285 346M321 322L315 346"/></g>
+              <g data-fx="drop" data-at=".084 .119"><g class="s-panel"><polygon points="394,346 400,322 422,322 416,346"/><polygon points="424,346 430,322 452,322 446,346"/></g><path class="s-thin" d="M397 334H419M427 334H449M411 322L405 346M441 322L435 346"/></g>
+              <g data-fx="drop" data-at=".102 .137"><g class="s-panel"><polygon points="514,346 520,322 542,322 536,346"/><polygon points="544,346 550,322 572,322 566,346"/></g><path class="s-thin" d="M517 334H539M547 334H569M531 322L525 346M561 322L555 346"/></g>
+
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".05 .08" d="M60 346V360H83V366"/>
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".068 .098" d="M180 346V360H203V366"/>
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".086 .116" d="M300 346V360H323V366"/>
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".104 .134" d="M420 346V360H443V366"/>
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".122 .152" d="M540 346V360H563V366"/>
+              <path class="s-power" data-fx="fade" data-at=".08 .095" d="M60 346V360H83V366"/>
+              <path class="s-power" data-fx="fade" data-at=".098 .113" d="M180 346V360H203V366"/>
+              <path class="s-power" data-fx="fade" data-at=".116 .131" d="M300 346V360H323V366"/>
+              <path class="s-power" data-fx="fade" data-at=".134 .149" d="M420 346V360H443V366"/>
+              <path class="s-power" data-fx="fade" data-at=".152 .167" d="M540 346V360H563V366"/>
+
+              <!-- ===== 2. The power line runs on to the building; streetlights switch on as it passes ===== -->
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".172 .2" d="M60 360V432M180 360V432M300 360V432M420 360V432M540 360V432"/>
+              <path class="s-feed" pathLength="1" data-fx="draw" data-at=".195 .275" d="M60 432H846V404"/>
+              <path class="s-power" data-fx="fade" data-at=".275 .29" d="M60 360V432M180 360V432M300 360V432M420 360V432M540 360V432M60 432H846V404"/>
+
+              <polygon class="s-glow" data-fx="fade" data-at=".245 .26" points="693,331 703,331 718,400 678,400"/>
+              <polygon class="s-glow" data-fx="fade" data-at=".255 .27" points="793,331 803,331 818,400 778,400"/>
+              <path class="s-line" d="M680 420V334Q680 328 686 328H696M780 420V334Q780 328 786 328H796"/>
+              <rect class="s-cam" x="692" y="326" width="12" height="5" rx="1.5"/><rect class="s-cam" x="792" y="326" width="12" height="5" rx="1.5"/>
+
+              <!-- ===== Office building (drawn in its own coordinates, moved into place) ===== -->
+              <g transform="translate(670 0)">
+                <rect x="170" y="150" width="190" height="270" class="s-body"/>
+                <path class="s-line" d="M164 150H366"/>
+                <path class="s-thin" d="M170 204H360M170 258H360M170 312H360M170 366H360"/>
+                <g class="s-glass">
+                  <rect x="186" y="164" width="32" height="28"/><rect x="228" y="164" width="32" height="28"/><rect x="270" y="164" width="32" height="28"/><rect x="312" y="164" width="32" height="28"/>
+                  <rect x="186" y="218" width="32" height="28"/><rect x="228" y="218" width="32" height="28"/><rect x="270" y="218" width="32" height="28"/><rect x="312" y="218" width="32" height="28"/>
+                  <rect x="186" y="272" width="32" height="28"/><rect x="228" y="272" width="32" height="28"/><rect x="270" y="272" width="32" height="28"/><rect x="312" y="272" width="32" height="28"/>
+                  <rect x="186" y="326" width="32" height="28"/><rect x="228" y="326" width="32" height="28"/><rect x="270" y="326" width="32" height="28"/><rect x="312" y="326" width="32" height="28"/>
+                  <rect x="186" y="380" width="32" height="28"/><rect x="312" y="380" width="32" height="28"/>
+                </g>
+                <!-- Windows light up floor by floor, from the bottom -->
+                <g class="s-lit" data-fx="fade" data-at=".335 .355"><rect x="186" y="380" width="32" height="28"/><rect x="312" y="380" width="32" height="28"/></g>
+                <g class="s-lit" data-fx="fade" data-at=".35 .37"><rect x="186" y="326" width="32" height="28"/><rect x="228" y="326" width="32" height="28"/><rect x="270" y="326" width="32" height="28"/><rect x="312" y="326" width="32" height="28"/></g>
+                <g class="s-lit" data-fx="fade" data-at=".365 .385"><rect x="186" y="272" width="32" height="28"/><rect x="228" y="272" width="32" height="28"/><rect x="270" y="272" width="32" height="28"/><rect x="312" y="272" width="32" height="28"/></g>
+                <g class="s-lit" data-fx="fade" data-at=".38 .4"><rect x="186" y="218" width="32" height="28"/><rect x="228" y="218" width="32" height="28"/><rect x="270" y="218" width="32" height="28"/><rect x="312" y="218" width="32" height="28"/></g>
+                <g class="s-lit" data-fx="fade" data-at=".39 .41"><rect x="186" y="164" width="32" height="28"/><rect x="228" y="164" width="32" height="28"/><rect x="270" y="164" width="32" height="28"/><rect x="312" y="164" width="32" height="28"/></g>
+                <!-- Entrance -->
+                <rect x="238" y="378" width="54" height="42" class="s-glass"/>
+                <path class="s-thin" d="M265 378V420"/>
+                <!-- Antenna + signal -->
+                <path class="s-line" d="M352 150V100M344 150l8-14 8 14"/>
+                <path class="s-signal" d="M344 92a12 12 0 0 1 16 0"/>
+                <path class="s-signal d1" d="M338 85a20 20 0 0 1 28 0"/>
+                <path class="s-signal d2" d="M332 78a28 28 0 0 1 40 0"/>
+
+                <!-- Rooftop solar -->
+                <g data-fx="drop" data-at=".285 .315"><g class="s-panel"><polygon points="180,146 190,124 226,124 216,146"/></g><path class="s-thin" d="M185 135H221M208 124L198 146"/></g>
+                <g data-fx="drop" data-at=".3 .33"><g class="s-panel"><polygon points="222,146 232,124 268,124 258,146"/></g><path class="s-thin" d="M227 135H263M250 124L240 146"/></g>
+                <g data-fx="drop" data-at=".315 .345"><g class="s-panel"><polygon points="264,146 274,124 310,124 300,146"/></g><path class="s-thin" d="M269 135H305M292 124L282 146"/></g>
+                <path class="s-feed" pathLength="1" data-fx="draw" data-at=".335 .37" d="M300 146H366V432H388V420"/>
+                <path class="s-power" data-fx="fade" data-at=".37 .385" d="M300 146H366V432H388V420"/>
+
+                <!-- ===== 3. Security: cameras go up, start watching, and pick up the arriving car ===== -->
+                <polygon class="s-cone" data-fx="fade" data-at=".455 .48" points="378,176 505,330 438,372"/>
+                <polygon class="s-cone s-cone--l" data-fx="fade" data-at=".465 .49" points="152,176 25,330 92,372"/>
+                <g data-fx="pop" data-at=".43 .455">
+                  <path class="s-line" d="M360 170H368"/>
+                  <rect x="366" y="165" width="16" height="9" rx="2" class="s-cam" transform="rotate(30 374 170)"/>
+                  <circle class="s-rec" cx="368" cy="163" r="1.8"/>
+                </g>
+                <g data-fx="pop" data-at=".44 .465">
+                  <path class="s-line" d="M170 170H162"/>
+                  <rect x="148" y="165" width="16" height="9" rx="2" class="s-cam" transform="rotate(-30 156 170)"/>
+                  <circle class="s-rec" cx="162" cy="163" r="1.8"/>
+                </g>
+                <g data-fx="pop" data-at=".45 .475"><path class="s-cam" d="M257 366a8 8 0 0 0 16 0Z"/></g>
+
+                <!-- EV charger + car -->
+                <rect x="380" y="368" width="16" height="52" rx="2" class="s-body s-line"/>
+                <rect x="383" y="374" width="10" height="10" class="s-screen"/>
+                <g data-fx="move" data-from="320" data-to="0" data-at=".47 .53">
+                  <path class="s-line s-car" d="M410 410V398Q412 392 420 391L440 390L455 376Q458 373 464 373H486Q492 373 495 378L503 390Q508 392 508 398V410Z"/>
+                  <path class="s-thin" d="M458 390V378M444 389H500"/>
+                  <circle cx="432" cy="411" r="8" class="s-wheel"/><circle cx="488" cy="411" r="8" class="s-wheel"/>
+                </g>
+                <rect class="s-detect" data-fx="fade" data-at=".53 .55" x="402" y="364" width="114" height="58" rx="2"/>
+                <path class="s-power" data-fx="fade" data-at=".55 .565" d="M396 396Q404 414 414 402"/>
               </g>
-              <path class="s-thin" d="M190 276H204M190 286H204M190 296H204M220 276H234M220 286H234M220 296H234M250 276H264M250 286H264M250 296H264M280 276H294M280 286H294M280 296H294"/>
-              <circle cx="203" cy="271" r="1.8" class="s-led"/><circle cx="233" cy="271" r="1.8" class="s-led d1"/><circle cx="263" cy="271" r="1.8" class="s-led d2"/><circle cx="293" cy="271" r="1.8" class="s-led d3"/>
-              <circle cx="203" cy="301" r="1.8" class="s-led d2"/><circle cx="233" cy="301" r="1.8" class="s-led d3"/><circle cx="263" cy="301" r="1.8" class="s-led"/><circle cx="293" cy="301" r="1.8" class="s-led d1"/>
-              <!-- UPS -->
-              <rect x="314" y="280" width="30" height="26" class="s-ups"/>
-              <path class="s-amber" d="M320 287h18M320 293h18M320 299h12"/>
 
-              <!-- Data conduit to rooftop antenna -->
-              <path class="s-data" d="M298 270H352V108"/>
-              <!-- Antenna + signal -->
-              <path class="s-line" d="M352 150V100M344 150l8-14 8 14"/>
-              <path class="s-signal" d="M344 92a12 12 0 0 1 16 0"/>
-              <path class="s-signal d1" d="M338 85a20 20 0 0 1 28 0"/>
-              <path class="s-signal d2" d="M332 78a28 28 0 0 1 40 0"/>
-
-              <!-- Solar panels (Energy) -->
-              <g class="s-panel">
-                <polygon points="180,146 190,124 226,124 216,146"/>
-                <polygon points="222,146 232,124 268,124 258,146"/>
-                <polygon points="264,146 274,124 310,124 300,146"/>
+              <!-- ===== 5. Warehouse: the door rolls up, boxes are loaded, the truck drives off past the building and the homes ===== -->
+              <polygon class="s-body" points="1562,290 1600,262 1720,262 1758,290"/>
+              <rect class="s-body" x="1570" y="290" width="180" height="130"/>
+              <path class="s-thin" d="M1600 276H1720"/>
+              <rect class="s-glass" x="1686" y="302" width="52" height="16"/>
+              <rect class="s-dark" x="1586" y="330" width="74" height="90"/>
+              <rect class="s-body" x="1586" y="404" width="74" height="16"/>
+              <path class="s-line" d="M1560 404H1586"/>
+              <rect class="s-box" x="1672" y="400" width="20" height="20"/><rect class="s-box" x="1694" y="404" width="16" height="16"/><rect class="s-box" x="1676" y="384" width="14" height="16"/>
+              <!-- Boxes slide out of the door at dock height and into the truck -->
+              <rect class="s-box" data-fx="move" data-from="0" data-to="-118" data-at=".835 .86" data-out=".87 .88" x="1594" y="382" width="22" height="22"/>
+              <rect class="s-box" data-fx="move" data-from="0" data-to="-125" data-at=".84 .865" data-out=".87 .88" x="1620" y="386" width="18" height="18"/>
+              <rect class="s-box" data-fx="move" data-from="0" data-to="-140" data-at=".845 .87" data-out=".87 .88" x="1642" y="388" width="16" height="16"/>
+              <g data-fx="rollup" data-at=".81 .835">
+                <rect class="s-body" x="1586" y="330" width="74" height="90"/>
+                <path class="s-thin" d="M1586 340H1660M1586 350H1660M1586 360H1660M1586 370H1660M1586 380H1660M1586 390H1660M1586 400H1660M1586 410H1660"/>
               </g>
-              <path class="s-thin" d="M185 135H221M227 135H263M269 135H305M208 124L198 146M250 124L240 146M292 124L282 146"/>
+              <g data-fx="move" data-from="0" data-to="-1606" data-at=".875 .98" data-lin="">
+                <g transform="translate(1416 0)">
+                  <rect class="s-body" x="42" y="336" width="104" height="68" rx="2"/>
+                  <text class="s-logo" x="94" y="374" text-anchor="middle">HARTECH</text>
+                  <path class="s-thin" d="M46 384H142"/>
+                  <path class="s-body" d="M4 404V382Q4 374 12 372L22 356Q24 352 30 352H40V404Z"/>
+                  <path class="s-glass" d="M25 358L17 372H36V358Z"/>
+                  <path class="s-line" d="M2 404H148"/>
+                  <circle cx="22" cy="411" r="9" class="s-wheel"/><circle cx="104" cy="411" r="9" class="s-wheel"/><circle cx="126" cy="411" r="9" class="s-wheel"/>
+                </g>
+              </g>
 
-              <!-- Power flow: roof → underground → EV charger -->
-              <path class="s-power" d="M300 150V140M362 150H366V420M366 438H388V420"/>
-              <path class="s-power" d="M310 146H362"/>
-
-              <!-- CCTV camera (Security) -->
-              <path class="s-line" d="M360 170H368"/>
-              <rect x="366" y="165" width="16" height="9" rx="2" class="s-cam" transform="rotate(30 374 170)"/>
-              <polygon class="s-cone" points="378,176 505,330 438,372"/>
-
-              <!-- EV charger + car -->
-              <rect x="380" y="368" width="16" height="52" rx="2" class="s-body s-line"/>
-              <rect x="383" y="374" width="10" height="10" class="s-screen"/>
-              <path class="s-power" d="M396 396Q404 414 414 402"/>
-              <path class="s-line s-car" d="M410 410V398Q412 392 420 391L440 390L455 376Q458 373 464 373H486Q492 373 495 378L503 390Q508 392 508 398V410Z"/>
-              <path class="s-thin" d="M458 390V378M444 389H500"/>
-              <circle cx="432" cy="411" r="8" class="s-wheel"/><circle cx="488" cy="411" r="8" class="s-wheel"/>
+              <!-- ===== 4. Inside the building: the camera dives through a window into the office ===== -->
+              <g class="sc-room" data-fx="fade" data-at=".595 .612" data-out=".735 .75" transform="translate(914 286)">
+                <rect class="s-roombg" x="-120" y="-104" width="240" height="208"/>
+                <rect class="s-floor" x="-120" y="60" width="240" height="44"/>
+                <path class="s-line" d="M-120 60H120"/>
+                <path class="s-thin" d="M-120 -80H120"/>
+                <!-- Wi-Fi access point -->
+                <rect class="s-cam" x="-9" y="-80" width="18" height="5" rx="2"/>
+                <path class="s-signal" d="M-6 -68a8 8 0 0 0 12 0"/>
+                <path class="s-signal d1" d="M-11 -64a14 14 0 0 0 22 0"/>
+                <!-- Desks -->
+                <!-- Wall window and clock -->
+                <rect class="s-glass" x="-92" y="-62" width="52" height="40"/>
+                <path class="s-thin" d="M-66 -62V-22M-92 -42H-40"/>
+                <circle class="s-scr" cx="40" cy="-46" r="10"/>
+                <path class="s-line" d="M40 -46V-52M40 -46H45"/>
+                <path class="s-line" d="M-100 30H-18M-94 30V60M-24 30V60M-6 30H64M0 30V60M58 30V60"/>
+                <path class="s-line" d="M-74 18V30M-81 30H-67M16 18V30M9 30H23M48 18V30M41 30H55M-54 29.5H-26"/>
+                <rect class="s-scr" x="-90" y="-4" width="32" height="22" rx="1.5"/>
+                <polygon class="s-scr" points="-50,29 -47,11 -29,11 -32,29"/>
+                <rect class="s-scr" x="2" y="-4" width="28" height="22" rx="1.5"/>
+                <rect class="s-scr" x="34" y="-4" width="28" height="22" rx="1.5"/>
+                <!-- Screens switch on -->
+                <g data-fx="fade" data-at=".635 .65"><rect class="s-scr-on" x="-90" y="-4" width="32" height="22" rx="1.5"/><path class="s-code" d="M-86 2H-70M-86 7H-64M-86 12H-74"/></g>
+                <g data-fx="fade" data-at=".645 .66"><polygon class="s-scr-on" points="-50,29 -47,11 -29,11 -32,29"/><path class="s-code" d="M-44 17H-35M-45 22H-38"/></g>
+                <g data-fx="fade" data-at=".655 .67"><rect class="s-scr-on" x="2" y="-4" width="28" height="22" rx="1.5"/><path class="s-code" d="M6 2H20M6 7H26M6 12H16"/></g>
+                <g data-fx="fade" data-at=".665 .68"><rect class="s-scr-on" x="34" y="-4" width="28" height="22" rx="1.5"/><path class="s-code" d="M40 14V9M46 14V4M52 14V10M58 14V6"/></g>
+                <!-- Server rack -->
+                <g class="s-rack"><rect x="74" y="-52" width="26" height="112"/></g>
+                <path class="s-thin" d="M78 -38H96M78 -24H96M78 -10H96M78 4H96M78 18H96M78 32H96M78 46H96"/>
+                <circle cx="93" cy="-45" r="1.8" class="s-led"/><circle cx="93" cy="-31" r="1.8" class="s-led d1"/><circle cx="93" cy="-17" r="1.8" class="s-led d2"/><circle cx="93" cy="-3" r="1.8" class="s-led d3"/>
+                <circle cx="93" cy="11" r="1.8" class="s-led d1"/><circle cx="93" cy="25" r="1.8" class="s-led"/><circle cx="93" cy="39" r="1.8" class="s-led d2"/>
+                <!-- Network: every device is cabled to the rack -->
+                <path class="s-net" pathLength="1" data-fx="draw" data-at=".67 .69" d="M-74 30V56H74"/>
+                <path class="s-net" pathLength="1" data-fx="draw" data-at=".675 .695" d="M-40 30V52H74"/>
+                <path class="s-net" pathLength="1" data-fx="draw" data-at=".68 .7" d="M16 30V48H74"/>
+                <path class="s-net" pathLength="1" data-fx="draw" data-at=".685 .705" d="M48 30V44H74"/>
+                <path class="s-data" data-fx="fade" data-at=".705 .715" d="M-74 30V56H74M-40 30V52H74M16 30V48H74M48 30V44H74"/>
+              </g>
             </svg>
-
-            <a class="pin pin--energy" href="#solutions"><span class="pin__dot mono">03</span><span class="pin__tip"><strong>Energy</strong>Rooftop solar, UPS backup and EV charging</span></a>
-            <a class="pin pin--sec" href="#solutions"><span class="pin__dot mono">02</span><span class="pin__tip"><strong>Security</strong>CCTV, access control and 24/7 monitoring</span></a>
-            <a class="pin pin--it" href="#solutions"><span class="pin__dot mono">01</span><span class="pin__tip"><strong>Enterprise IT</strong>Servers, networking and managed IT</span></a>
-            <a class="pin pin--dist" href="#solutions"><span class="pin__dot mono">04</span><span class="pin__tip"><strong>Distribution</strong>Wholesale supply and dealer network</span></a>
-            </div>
           </div>
 
           <ul class="fig__legend mono">

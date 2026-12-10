@@ -1,25 +1,36 @@
-/* Homepage scroll effects. Animation only: no content is added or changed.
-   1. The hero drawing draws itself on load.
-   2. Desktop: while scrolling, the hero stays in place and the drawing zooms to each system in turn
-      (Energy -> Security -> Enterprise IT -> Distribution), showing that pin's existing label.
+/* Homepage scroll effects.
+   1. The homes in the hero drawing draw themselves on load.
+   2. Hero scroll story: a "camera" (the SVG viewBox) travels across one wide scene:
+        homes get solar panels and light up -> the power line runs to the office building, which gets panels too
+        -> cameras go up and pick up a car -> the camera dives through a window to the computers inside
+        -> at the warehouse the boxes are loaded and the truck drives off past the building and the homes.
+      Desktop: the hero stays in place and the story follows the scroll (scroll back up to rewind it).
+      Phones: the story plays once by itself when the drawing comes into view.
+      Each element's part is set in the markup: data-fx (what it does) and data-at (when, as scroll progress 0-1).
    3. Solution tiles' background icons drift at a different speed (parallax).
    Reveal variants for the other sections live in css/styles.css ("Scroll effects").
-   Everything is skipped when the visitor prefers reduced motion. */
+   Everything is skipped when the visitor prefers reduced motion (the drawing then shows the building). */
 (function () {
   "use strict";
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var header = document.getElementById("header");
   var ease = "cubic-bezier(.2, .7, .2, 1)";
+  var hero = document.querySelector(".hero");
+  var svg = hero && hero.querySelector(".fig__stage svg");
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-  /* ---------- 1. Hero drawing draws itself ---------- */
-  var figSvg = document.querySelector(".hero .fig__stage svg");
-  if (figSvg) {
-    var skip = ".s-power, .s-data, .s-signal, .s-led, .s-cone, .s-amber-fill";
-    var parts = Array.prototype.filter.call(figSvg.querySelectorAll("path, rect, polygon, circle"), function (el) {
-      return !el.closest(skip) && typeof el.getTotalLength === "function";
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeBack(t) { var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+
+  /* ---------- 1. The homes draw themselves ---------- */
+  if (svg) {
+    var parts = Array.prototype.filter.call(svg.querySelectorAll(".sc-draw path, .sc-draw rect, .sc-draw polygon"), function (el) {
+      return typeof el.getTotalLength === "function";
     });
-    figSvg.classList.add("is-drawing");
+    svg.classList.add("is-drawing");
     parts.forEach(function (el) {
       var len = el.getTotalLength();
       el.style.strokeDasharray = len;
@@ -27,85 +38,151 @@
     });
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        figSvg.classList.add("is-drawn");
+        svg.classList.add("is-drawn");
         parts.forEach(function (el, i) {
-          el.style.transition = "stroke-dashoffset 1.6s " + ease + " " + (200 + i * 10) + "ms";
+          el.style.transition = "stroke-dashoffset 1.6s " + ease + " " + (200 + i * 40) + "ms";
           el.style.strokeDashoffset = "0";
         });
         setTimeout(function () {
           parts.forEach(function (el) { el.style.strokeDasharray = el.style.strokeDashoffset = el.style.transition = ""; });
-          figSvg.classList.remove("is-drawing", "is-drawn");
-        }, 2000 + parts.length * 10);
+          svg.classList.remove("is-drawing", "is-drawn");
+        }, 2000 + parts.length * 40);
       });
     });
   }
 
-  /* ---------- 2. Hero scroll tour (desktop only) ---------- */
-  var hero = document.querySelector(".hero");
+  /* ---------- 2. Hero scroll story ---------- */
   var track = hero && hero.querySelector(".hero__track");
   var inner = track && track.querySelector(".hero__inner");
-  var zoom = hero && hero.querySelector(".fig__zoom");
-  var lines = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero__line")) : [];
-  var legend = hero ? Array.prototype.slice.call(hero.querySelectorAll(".fig__legend li")) : [];
+  var sun = svg && svg.querySelector("#scSun");
+  var lines = hero ? hero.querySelectorAll(".hero__line") : [];
+  var legend = hero ? hero.querySelectorAll(".fig__legend li") : [];
   var desktop = window.matchMedia("(min-width: 981px)");
-  var SCALE = 1.9;
-  // Stop 0 and the last stop show the whole building. line/legend = index of the matching hero line and legend item.
-  var stops = [
-    null,
-    { pin: ".pin--energy", line: 0, legend: 2 },
-    { pin: ".pin--sec", line: 1, legend: 1 },
-    { pin: ".pin--it", line: 2, legend: 0 },
-    { pin: ".pin--dist", line: 2, legend: 3 },
-    null
+  var RATIO = 460 / 520;   // the drawing's frame keeps this shape
+  var GROUND = 450;        // bottom edge of the view whenever we look at street level
+
+  // Camera stops: progress, centre x, width, and centre y (omitted = sit on the street).
+  function cam(p, cx, w, cy, lin) { return { p: p, cx: cx, w: w, cy: cy, lin: !!lin }; }
+  var keys = [
+    cam(0, 245, 480), cam(.17, 360, 480),                 // the five homes (drifting right as they light up)
+    cam(.27, 940, 440), cam(.40, 940, 440),               // follow the power line to the building
+    cam(.44, 1010, 400), cam(.555, 1010, 400),            // building + car park: security
+    cam(.61, 914, 46, 286),                               // dive through a third-floor window
+    cam(.65, 914, 210, 286), cam(.72, 914, 210, 286),     // inside: the office
+    cam(.75, 914, 46, 286),                               // back out through the window
+    cam(.775, 1000, 420),                                 // the building again
+    cam(.81, 1588, 440), cam(.875, 1588, 440),            // the warehouse
+    cam(.965, 310, 600, null, true), cam(1, 310, 600)     // follow the truck back past the homes
   ];
-  var tourOn = false;
-  var current = -1;
-
-  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-
-  function showStop(i) {
-    if (i === current) return;
-    current = i;
-    var stop = stops[i];
-    var pin = stop && zoom.querySelector(stop.pin);
-    hero.classList.toggle("is-zoomed", !!stop);
-    Array.prototype.forEach.call(zoom.querySelectorAll(".pin"), function (p) { p.classList.toggle("is-active", p === pin); });
-    lines.forEach(function (l, k) { l.classList.toggle("is-active", !!stop && k === stop.line); });
-    legend.forEach(function (l, k) { l.classList.toggle("is-active", !!stop && k === stop.legend); });
-    if (!pin) {
-      zoom.style.transform = "";
-      zoom.style.setProperty("--pin-s", "1");
-      return;
-    }
-    // Centre the pin, but never pan past the drawing's edges.
-    var w = zoom.offsetWidth, h = zoom.offsetHeight;
-    var x = pin.offsetLeft / w, y = pin.offsetTop / h;
-    var tx = clamp(w * (0.5 - SCALE * x), w * (1 - SCALE), 0);
-    var ty = clamp(h * (0.5 - SCALE * y), h * (1 - SCALE), 0);
-    zoom.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px) scale(" + SCALE + ")";
-    zoom.style.setProperty("--pin-s", String(1 / SCALE));
+  // Which legend item / headline line lights up in each part.
+  function stageOf(p) {
+    if (p < .03 || p > .985) return null;
+    if (p < .40) return { line: 0, legend: 2 };  // Energy
+    if (p < .56) return { line: 1, legend: 1 };  // Security
+    if (p < .75) return { line: 2, legend: 0 };  // Enterprise IT
+    return { line: 2, legend: 3 };               // Distribution
   }
 
-  function setTour(on) {
-    if (!inner || !zoom || on === tourOn) return;
-    tourOn = on;
-    hero.classList.toggle("hero--tour", on);
-    if (!on) {
-      current = -1;
-      hero.classList.remove("is-zoomed");
-      zoom.style.transform = "";
-      zoom.style.removeProperty("--pin-s");
-      Array.prototype.forEach.call(hero.querySelectorAll(".is-active"), function (el) { el.classList.remove("is-active"); });
-    }
+  function camAt(p) {
+    var i = 1;
+    while (i < keys.length - 1 && p > keys[i].p) i++;
+    var a = keys[i - 1], b = keys[i];
+    var t = b.p > a.p ? clamp((p - a.p) / (b.p - a.p), 0, 1) : 1;
+    if (!b.lin) t = easeIO(t);
+    var w = a.w * Math.pow(b.w / a.w, t);   // zoom at an even pace
+    var h = w * RATIO;
+    var street = a.cy == null && b.cy == null;
+    var cy = street ? GROUND - h / 2
+      : lerp(a.cy == null ? GROUND - a.w * RATIO / 2 : a.cy, b.cy == null ? GROUND - b.w * RATIO / 2 : b.cy, t);
+    return { x: lerp(a.cx, b.cx, t) - w / 2, y: cy - h / 2, w: w, h: h };
   }
 
+  var fx = svg ? Array.prototype.map.call(svg.querySelectorAll("[data-fx]"), function (el) {
+    var at = el.getAttribute("data-at").split(" ").map(Number);
+    var out = (el.getAttribute("data-out") || "").split(" ").filter(Boolean).map(Number);
+    return {
+      el: el, type: el.getAttribute("data-fx"), a: at[0], b: at[1], out: out,
+      from: +(el.getAttribute("data-from") || 0), to: +(el.getAttribute("data-to") || 0), lin: el.hasAttribute("data-lin")
+    };
+  }) : [];
+
+  function applyFx(p) {
+    fx.forEach(function (f) {
+      var raw = clamp((p - f.a) / (f.b - f.a), 0, 1);
+      var t = f.lin ? raw : easeIO(raw);
+      var o = f.out.length ? 1 - clamp((p - f.out[0]) / (f.out[1] - f.out[0]), 0, 1) : 1;
+      var s = f.el.style;
+      switch (f.type) {
+        case "fade": s.opacity = (t * o).toFixed(3); break;
+        case "draw": s.strokeDasharray = "1 1"; s.strokeDashoffset = (1 - t).toFixed(4); s.opacity = t > 0 ? o : 0; break;
+        case "drop": s.transform = "translateY(" + (-(1 - t) * 36).toFixed(2) + "px)"; s.opacity = (Math.min(1, raw * 2.5) * o).toFixed(3); break;
+        case "pop": s.transform = "scale(" + (raw > 0 ? easeBack(raw) : 0).toFixed(3) + ")"; s.opacity = (Math.min(1, raw * 3) * o).toFixed(3); break;
+        case "move": s.transform = "translateX(" + lerp(f.from, f.to, t).toFixed(2) + "px)"; s.opacity = o; break;
+        case "rollup": s.transform = "scaleY(" + (1 - t).toFixed(3) + ")"; break;
+      }
+    });
+  }
+
+  var stageKey = "";
+  function setStage(st) {
+    var key = st ? st.line + "-" + st.legend : "";
+    if (key === stageKey) return;
+    stageKey = key;
+    hero.classList.toggle("is-zoomed", !!st);
+    each(lines, function (l, k) { l.classList.toggle("is-active", !!st && k === st.line); });
+    each(legend, function (l, k) { l.classList.toggle("is-active", !!st && k === st.legend); });
+  }
+
+  function render(p) {
+    var v = camAt(p);
+    svg.setAttribute("viewBox", [v.x, v.y, v.w, v.h].map(function (n) { return n.toFixed(2); }).join(" "));
+    // The sun stays in the top-right corner at the same size, wherever the camera goes.
+    if (sun) sun.setAttribute("transform", "translate(" + (v.x + v.w * .86).toFixed(2) + " " + (v.y + v.h * .14).toFixed(2) + ") scale(" + (v.w / 520).toFixed(4) + ")");
+    applyFx(p);
+    setStage(stageOf(p));
+  }
+
+  // Desktop: the story follows the scroll, eased so wheel steps glide.
+  var tourOn = false, shown = 0, target = 0, gliding = false;
+  function glide() {
+    var d = target - shown;
+    shown = Math.abs(d) < .0004 ? target : shown + d * .12;
+    render(shown);
+    if (shown !== target) requestAnimationFrame(glide); else gliding = false;
+  }
   function updateTour() {
     if (!tourOn) return;
     var travel = track.offsetHeight - inner.offsetHeight;
     if (travel <= 0) return;
     var top = parseFloat(getComputedStyle(inner).top) || (header ? header.offsetHeight : 72);
-    var p = (top - track.getBoundingClientRect().top) / travel;
-    showStop(clamp(Math.floor(p * stops.length), 0, stops.length - 1));
+    target = clamp((top - track.getBoundingClientRect().top) / travel, 0, 1);
+    if (!gliding && target !== shown) { gliding = true; requestAnimationFrame(glide); }
+  }
+  function setTour(on) {
+    if (!svg || !inner || on === tourOn) return;
+    tourOn = on;
+    hero.classList.toggle("hero--tour", on);
+    if (on) { shown = target = 0; render(0); } else { stopPlay(); render(1); }
+  }
+
+  // Phones: play the story once when the drawing comes into view.
+  var PLAY_MS = 16000, playing = 0, played = false;
+  function stopPlay() { if (playing) cancelAnimationFrame(playing); playing = 0; }
+  function play() {
+    var start = performance.now();
+    (function step(now) {
+      var p = clamp((now - start) / PLAY_MS, 0, 1);
+      render(p);
+      playing = p < 1 && !tourOn ? requestAnimationFrame(step) : 0;
+    })(start);
+  }
+  if (svg && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries, io) {
+      if (tourOn || played || !entries[0].isIntersecting) return;
+      played = true;
+      io.disconnect();
+      play();
+    }, { threshold: .4 }).observe(svg);
   }
 
   /* ---------- 3. Parallax on the solution tiles' background icons ---------- */
@@ -123,9 +200,10 @@
   function frame() { queued = false; updateTour(); updateParallax(); }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
 
+  if (svg) render(0);
   setTour(desktop.matches);
   if (desktop.addEventListener) desktop.addEventListener("change", function (e) { setTour(e.matches); queue(); });
   window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", function () { current = -1; queue(); });
+  window.addEventListener("resize", queue);
   frame();
 })();
