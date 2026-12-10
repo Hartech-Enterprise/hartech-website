@@ -275,6 +275,17 @@ p { margin: 0 0 1em; }
 .lead { font-size: 1.15rem; max-width: 540px; }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
 
+/* Desktop: fit the hero (copy, buttons and figure) on one screen below the header */
+@media (min-width: 981px) {
+  .hero { padding-top: clamp(24px, 5vh, 72px); }
+  .hero__inner { min-height: calc(100svh - 72px - clamp(24px, 5vh, 72px) - 24px); }
+  .tag { margin-bottom: clamp(14px, 2.6vh, 28px); }
+  .hero__title { font-size: clamp(2.8rem, min(7.4vw, 10.5vh), 6.4rem); margin-bottom: clamp(16px, 3vh, 32px); }
+  .hero__cta { margin-top: clamp(18px, 3vh, 32px); }
+  /* Drawing keeps its 520:460 ratio; width follows the screen height so the figure never runs past the fold */
+  .fig__stage { max-width: calc((100svh - 72px - 200px) * 520 / 460); margin-inline: auto; }
+}
+
 /* Blueprint figure */
 .fig { margin: 0; border-radius: var(--radius-lg); background-color: var(--surface); box-shadow: var(--shadow); padding: 18px 20px 16px; color: var(--ink); }
 .fig__head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
