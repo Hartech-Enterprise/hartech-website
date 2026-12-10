@@ -11,6 +11,7 @@
   var sortSel = document.getElementById("sort");
   var pricedOnly = document.getElementById("pricedOnly");
   var countEl = document.getElementById("resultCount");
+  var shopTitle = document.getElementById("shopTitle");
   var empty = document.getElementById("empty");
   var more = document.getElementById("loadMore");
   var filters = document.getElementById("filters");
@@ -124,6 +125,7 @@
     list.slice(0, state.shown).forEach(function (p) { frag.appendChild(H.card(p)); });
     grid.appendChild(frag);
     var catName = state.cat ? H.CATS[state.cat].name : "all categories";
+    shopTitle.textContent = state.cat ? H.CATS[state.cat].name : "All products";
     countEl.textContent = list.length + (list.length === 1 ? " product" : " products") + " in " + catName;
     empty.hidden = list.length > 0;
     more.hidden = list.length <= state.shown;
