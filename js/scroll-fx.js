@@ -4,8 +4,10 @@
         homes get solar panels and light up -> the power line runs to the office building, which gets panels too
         -> cameras go up and pick up a car -> the camera dives through a window to the computers inside
         -> at the warehouse the boxes are loaded and the truck drives off past the building and the homes.
-      It plays by itself on a loop behind the first screen (a short fade between loops), on every screen size,
-      and pauses while the hero is scrolled out of view. Scrolling just moves on to the next section.
+      Laptops/desktops (981px and wider): the story follows the scroll. The hero stays in place while it plays,
+        and scrolling back up rewinds it.
+      Phones/tablets: it plays by itself on a loop (a short fade between loops) and pauses while the hero is
+        scrolled out of view. Scrolling just moves on to the next section.
       Each element's part is set in the markup: data-fx (what it does) and data-at (when, as story progress 0-1).
       When the browser has WebGL, the same story plays as a 3D background instead (js/hero3d.js, loaded on demand);
       this file still keeps the time and lights up the legend for each part.
@@ -166,10 +168,43 @@
     render(Math.min(elapsed / LOOP_MS, 1));
     hero.classList.toggle("is-looping", elapsed > cycle - FADE_MS);
   }
+  var heroVisible = false;
   function setPlaying(on) {
+    on = on && !scrollMode;
     // Coming back to the top starts the story again, so the first screen always opens on the same view.
     if (on && !raf) { last = 0; elapsed = 0; hero.classList.remove("is-looping"); raf = requestAnimationFrame(tick); }
-    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; hero.classList.remove("is-looping"); }
+  }
+
+  // Laptops/desktops: the story follows the scroll while the hero stays pinned (css: .hero--tour),
+  // eased so wheel steps glide.
+  var desktop = window.matchMedia("(min-width: 981px)");
+  var track = hero && hero.querySelector(".hero__track");
+  var inner = track && track.querySelector(".hero__inner");
+  var scrollMode = false, shown = 0, target = 0, gliding = false;
+  function glide() {
+    var d = target - shown;
+    shown = Math.abs(d) < .0004 ? target : shown + d * .12;
+    render(shown);
+    if (shown !== target) requestAnimationFrame(glide); else gliding = false;
+  }
+  function updateTour() {
+    if (!scrollMode) return;
+    var travel = track.offsetHeight - inner.offsetHeight;
+    if (travel <= 0) return;
+    var top = parseFloat(getComputedStyle(inner).top) || 0;
+    target = clamp((top - track.getBoundingClientRect().top) / travel, 0, 1);
+    if (!gliding && target !== shown) { gliding = true; requestAnimationFrame(glide); }
+  }
+  function pickMode() {
+    var on = desktop.matches && !!track && !!inner;
+    if (on === scrollMode) return;
+    scrollMode = on;
+    hero.classList.toggle("hero--tour", on);
+    shown = target = 0;
+    render(0);
+    setPlaying(heroVisible);
+    updateTour();
   }
 
   if (use3d) {
@@ -197,14 +232,17 @@
   }
 
   var queued = false;
-  function frame() { queued = false; updateParallax(); }
+  function frame() { queued = false; updateTour(); updateParallax(); }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
 
   if (svg) {
     render(0);
+    pickMode();
+    if (desktop.addEventListener) desktop.addEventListener("change", function () { pickMode(); queue(); });
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) { setPlaying(entries[0].isIntersecting); }).observe(hero);
+      new IntersectionObserver(function (entries) { heroVisible = entries[0].isIntersecting; setPlaying(heroVisible); }).observe(hero);
     } else {
+      heroVisible = true;
       setPlaying(true);
     }
   }

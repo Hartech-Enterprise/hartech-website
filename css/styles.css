@@ -111,6 +111,10 @@ p { margin: 0 0 1em; }
 ::selection { background: var(--accent); color: #fff; }
 
 .container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+@media (min-width: 981px) {
+  /* Laptops: more breathing room at the sides (about 48-80px each side) until the page reaches its full width */
+  .container { width: min(var(--container), 100% - clamp(96px, 8vw, 160px)); }
+}
 .mono { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; }
 .center-text { text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -603,6 +607,20 @@ p { margin: 0 0 1em; }
   .hero--3d .lead { font-size: 1rem; }
   .hero--3d .hero__cta { margin-top: 20px; }
   .hero--3d .hero__cta .btn { padding-inline: 18px; }
+}
+/* Laptops/desktops: the story follows the scroll (js/scroll-fx.js adds .hero--tour). The hero stays pinned
+   under the header while the tall track scrolls by: 8 steps of 60% of a screen from the first frame to the last. */
+.hero .hero__line { transition: opacity .5s var(--ease); }
+.hero--tour { overflow: clip; }
+.hero--tour.is-zoomed .hero__line:not(.is-active) { opacity: .22; }
+.hero--tour .hero__track { height: calc(100svh - var(--header-h) - clamp(24px, 5vh, 72px) - 24px + 8 * 60svh); }
+.hero--tour .hero__inner { position: sticky; top: calc(var(--header-h) + clamp(24px, 5vh, 72px)); }
+.hero--tour .fig.reveal { opacity: 1; transform: none; }
+.hero--3d.hero--tour .hero__track { height: calc(100svh - var(--header-h) + 8 * 60svh); }
+.hero--3d.hero--tour .hero__inner { position: sticky; top: var(--header-h); }
+.hero--3d.hero--tour .hero__scene {
+  inset: auto; position: sticky; top: var(--header-h);
+  height: calc(100svh - var(--header-h)); margin-bottom: calc(var(--header-h) - 100svh);
 }
 @media (min-width: 981px) {
   .hero--3d { padding-top: 0; }
