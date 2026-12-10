@@ -42,7 +42,19 @@ foreach ($page in Get-ChildItem (Join-Path $root "src\pages") -Filter *.html) {
   $body = [regex]::Replace($src, '^\s*(<!--\s*(title|description|nav|scripts)\s*:.*?-->\s*)+', '')
 
   $hdr = $header
-  if ($nav) { $hdr = $hdr.Replace("data-nav=`"$nav`">", "data-nav=`"$nav`" class=`"active`" aria-current=`"page`">") }
+  # Mark the current page's nav item. A link gets aria-current; a menu button only gets the class.
+  # If the tag already has a class attribute, "active" is added to it instead of a second class attribute.
+  if ($nav) {
+    $navPattern = '<(a|button)\b[^>]*\sdata-nav="' + [regex]::Escape($nav) + '"[^>]*>'
+    $hdr = [regex]::Replace($hdr, $navPattern, {
+      param($m)
+      $tag = $m.Value
+      $extra = if ($m.Groups[1].Value -eq 'a') { ' aria-current="page"' } else { '' }
+      if ($tag -match '\sclass="') { $tag = [regex]::Replace($tag, '\sclass="([^"]*)"', ' class="$1 active"') }
+      else { $extra = ' class="active"' + $extra }
+      $tag.Substring(0, $tag.Length - 1) + $extra + '>'
+    })
+  }
 
   $scriptTags = (@("js/main.js") + $scripts | ForEach-Object { "  <script src=`"$_`" defer></script>" }) -join "`n"
 
