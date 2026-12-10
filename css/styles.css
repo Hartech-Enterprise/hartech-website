@@ -163,15 +163,6 @@ p { margin: 0 0 1em; }
 .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: pulse 2s ease-out infinite; }
 @keyframes pulse { to { transform: scale(3); opacity: 0; } }
 
-/* ---------- Top bar ---------- */
-.topbar { background: var(--inverse-bg); color: var(--inverse-text); font-size: 13px; border-bottom: 1px solid var(--inverse-line); }
-.topbar__inner { display: flex; justify-content: space-between; align-items: center; min-height: 40px; gap: 16px; }
-.topbar__info { display: flex; align-items: center; gap: 24px; }
-.topbar__info a, .topbar__status { display: inline-flex; align-items: center; gap: 8px; }
-.topbar__info .i { width: 14px; height: 14px; color: var(--accent); }
-.topbar a:hover { color: #fff; }
-.topbar__status { color: var(--inverse-ink); font-weight: 500; }
-
 .social { display: flex; gap: 8px; }
 .social a {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius);
@@ -179,9 +170,6 @@ p { margin: 0 0 1em; }
 }
 .social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 .social .i { width: 17px; height: 17px; }
-.social--top { gap: 4px; }
-.social--top a { width: 30px; height: 30px; border: 0; color: var(--inverse-text); }
-.social--top .i { width: 15px; height: 15px; }
 
 /* ---------- Header ---------- */
 .header {
@@ -551,7 +539,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 980px) {
   .burger { display: flex; }
-  .nav { position: fixed; left: 0; right: 0; bottom: 0; top: 112px; background: var(--bg); overflow-y: auto; padding: 8px 24px 40px; transform: translateX(100%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s linear .35s; margin: 0; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; top: 72px; background: var(--bg); overflow-y: auto; padding: 8px 24px 40px; transform: translateX(100%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s linear .35s; margin: 0; }
   html, body { overflow-x: clip; }
   .nav.is-open { transform: none; visibility: visible; transition: transform .35s var(--ease), visibility 0s; }
   .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
@@ -583,7 +571,6 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) {
   .container { width: min(var(--container), 100% - 36px); }
   .hide-sm { display: none !important; }
-  .topbar__status { display: none; }
   .section { padding: 80px 0; }
   .hero__line { flex-direction: column; gap: 6px; }
   .hero__line em { margin: 0 0 10px; font-size: 10.5px; }
