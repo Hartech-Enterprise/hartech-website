@@ -10,11 +10,32 @@
           <h1>Shop Now</h1>
           <p class="page-hero__intro">Genuine products from brands we trust and support. Prices are shown where available. For everything else, add it to your quote cart and our team will send business pricing.</p>
         </div>
-        <dl class="page-hero__stats mono">
-          <div><dt>Products</dt><dd id="statProducts">188</dd></div>
-          <div><dt>Brands</dt><dd id="statBrands">23</dd></div>
-          <div><dt>Categories</dt><dd>8</dd></div>
-        </dl>
+        <div class="page-hero__foot">
+          <dl class="page-hero__stats mono">
+            <div><dt>Products</dt><dd id="statProducts">188</dd></div>
+            <div><dt>Brands</dt><dd id="statBrands">23</dd></div>
+            <div><dt>Categories</dt><dd>8</dd></div>
+          </dl>
+
+          <nav class="channels" aria-label="Hartech on other platforms">
+            <p class="channels__label mono">Also find us on</p>
+            <a class="channel channel--shopee" href="{{link:shopee}}" target="_blank" rel="noopener noreferrer">
+              <span class="channel__icon"><svg class="i"><use href="#i-shopee"/></svg></span>
+              <span class="channel__text"><strong>Shopee</strong><small>Buy selected products online</small></span>
+              <svg class="i i--sm channel__go"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="channel channel--tiktok" href="{{link:tiktok}}" target="_blank" rel="noopener noreferrer">
+              <span class="channel__icon"><svg class="i"><use href="#i-tiktok"/></svg></span>
+              <span class="channel__text"><strong>TikTok</strong><small>Product demos &amp; setups</small></span>
+              <svg class="i i--sm channel__go"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="channel channel--facebook" href="{{link:facebook}}" target="_blank" rel="noopener noreferrer">
+              <span class="channel__icon"><svg class="i"><use href="#i-facebook"/></svg></span>
+              <span class="channel__text"><strong>Facebook</strong><small>News, promos &amp; updates</small></span>
+              <svg class="i i--sm channel__go"><use href="#i-arrow-ur"/></svg>
+            </a>
+          </nav>
+        </div>
       </div>
     </section>
 
@@ -94,8 +115,7 @@
             <h2>Prefer to check out online?</h2>
             <p>Find selected Hartech products on our Shopee store.</p>
           </div>
-          <!-- TODO: replace with Hartech's Shopee shop URL -->
-          <a href="https://shopee.ph/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Visit Shopee <svg class="i i--sm"><use href="#i-arrow-ur"/></svg></a>
+          <a href="{{link:shopee}}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Visit Shopee <svg class="i i--sm"><use href="#i-arrow-ur"/></svg></a>
         </div>
       </div>
     </section>

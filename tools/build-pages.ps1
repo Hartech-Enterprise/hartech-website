@@ -12,6 +12,21 @@ $header = Get-Content (Join-Path $root "src\partials\header.html") -Raw -Encodin
 $footer = Get-Content (Join-Path $root "src\partials\footer.html") -Raw -Encoding UTF8
 $utf8 = New-Object Text.UTF8Encoding $false
 
+# Social/shop links live in src/links.json and fill {{link:name}} tokens in partials and pages.
+$links = Get-Content (Join-Path $root "src\links.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+function Expand-Links($text, $where) {
+  return [regex]::Replace($text, '\{\{link:([a-z]+)\}\}', {
+    param($m)
+    $name = $m.Groups[1].Value
+    $url = $links.$name
+    if (-not $url) { throw "Unknown link '$name' in $where (add it to src/links.json)" }
+    if ($url -notmatch '^https://[^\s"<>]+$') { throw "Link '$name' must be a full https:// URL" }
+    return [System.Net.WebUtility]::HtmlEncode($url)
+  })
+}
+$header = Expand-Links $header "header.html"
+$footer = Expand-Links $footer "footer.html"
+
 function Get-Setting($text, $name) {
   $m = [regex]::Match($text, "<!--\s*$name\s*:\s*(.*?)\s*-->")
   if ($m.Success) { return $m.Groups[1].Value } else { return "" }
@@ -19,7 +34,7 @@ function Get-Setting($text, $name) {
 function Encode-Attr($s) { return [System.Net.WebUtility]::HtmlEncode($s) }
 
 foreach ($page in Get-ChildItem (Join-Path $root "src\pages") -Filter *.html) {
-  $src = Get-Content $page.FullName -Raw -Encoding UTF8
+  $src = Expand-Links (Get-Content $page.FullName -Raw -Encoding UTF8) $page.Name
   $title = Get-Setting $src "title"
   $desc = Get-Setting $src "description"
   $nav = Get-Setting $src "nav"

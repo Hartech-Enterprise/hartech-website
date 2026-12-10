@@ -36,6 +36,10 @@ _headers          Security headers for Cloudflare Pages / Netlify
    ```
 3. Commit both the `src/` change and the regenerated `.html` files.
 
+## Social and shop links
+
+Facebook, TikTok, Shopee, Instagram and LinkedIn URLs live in one place: `src/links.json`. They're used in the top bar, the footer and the "Also find us on" cards on Shop Now. Edit the file, then run `tools\build-pages.ps1`. The build stops if a link is missing or isn't a full `https://` URL.
+
 ## Updating products
 
 `data/products.js` and `assets/products/` are generated from Hartech's product list by `tools/build-catalog.ps1`. It cleans the data, sorts products into 8 categories, and saves a local copy of each photo. Photos already in `assets/products/` are reused rather than downloaded again.
@@ -52,6 +56,6 @@ powershell -ExecutionPolicy Bypass -File tools\build-catalog.ps1 -Src <products.
 
 ## Open items
 
-- TikTok and Shopee links are placeholders (marked `TODO` in `src/partials/`).
+- TikTok and Shopee links are placeholders (see `src/links.json`).
 - The logo is a stand-in until Hartech sends the official file.
 - One product (Seagate One Touch 1TB) has no photo.

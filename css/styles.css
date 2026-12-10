@@ -884,3 +884,37 @@ p { margin: 0 0 1em; }
   .shop-cta__icon { grid-row: auto; }
   .shop-cta .btn { grid-column: auto; }
 }
+
+/* Shop: "Also find us on" channel links */
+.page-hero__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 32px; }
+.page-hero__foot .page-hero__stats { margin: 0; }
+.channels { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.channels__label { width: 100%; margin: 0 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.channel {
+  --brand: var(--accent); --brand-soft: var(--accent-soft);
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; min-width: 220px;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface);
+  transition: border-color .25s, transform .3s var(--ease), box-shadow .3s;
+}
+.channel:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: 0 10px 24px -16px var(--brand); }
+.channel__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius); background: var(--brand-soft); color: var(--brand); flex-shrink: 0; transition: background .25s, color .25s; }
+.channel:hover .channel__icon { background: var(--brand); color: #fff; }
+.channel__text { display: grid; line-height: 1.25; }
+.channel__text strong { color: var(--ink); font-size: 15px; }
+.channel__text small { color: var(--muted); font-size: 12.5px; }
+.channel__go { margin-left: auto; color: var(--muted); transition: transform .3s var(--ease), color .2s; }
+.channel:hover .channel__go { color: var(--brand); transform: rotate(45deg); }
+.channel--shopee { --brand: #ee4d2d; --brand-soft: rgba(238, 77, 45, .12); }
+.channel--tiktok { --brand: #111827; --brand-soft: rgba(17, 24, 39, .08); }
+[data-theme="dark"] .channel--tiktok { --brand: #f1f5f9; --brand-soft: rgba(241, 245, 249, .1); }
+[data-theme="dark"] .channel--tiktok:hover .channel__icon { color: #0a1424; }
+.channel--tiktok .channel__icon { box-shadow: inset -2px 0 0 rgba(37, 244, 238, .55), inset 2px 0 0 rgba(254, 44, 85, .55); }
+.channel--facebook { --brand: #1877f2; --brand-soft: rgba(24, 119, 242, .12); }
+
+@media (max-width: 980px) {
+  .page-hero__foot { flex-direction: column; align-items: stretch; }
+  .channel { flex: 1 1 220px; }
+}
+@media (max-width: 640px) {
+  .channels { display: grid; grid-template-columns: 1fr; }
+}

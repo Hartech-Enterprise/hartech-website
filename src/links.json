@@ -1,0 +1,8 @@
+{
+  "_note": "Social and shop links used across the whole site. Edit here, then run tools/build-pages.ps1. TODO: tiktok and shopee are placeholders until Hartech sends their real profile/shop URLs.",
+  "facebook": "https://www.facebook.com/p/Hartech-Solutions-61586884591113/",
+  "tiktok": "https://www.tiktok.com/",
+  "shopee": "https://shopee.ph/",
+  "instagram": "https://www.instagram.com/hartechsolutionsph",
+  "linkedin": "https://www.linkedin.com/company/hartech-solutions-philippines/"
+}
