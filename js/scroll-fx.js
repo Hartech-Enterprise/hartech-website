@@ -167,7 +167,8 @@
     hero.classList.toggle("is-looping", elapsed > cycle - FADE_MS);
   }
   function setPlaying(on) {
-    if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    // Coming back to the top starts the story again, so the first screen always opens on the same view.
+    if (on && !raf) { last = 0; elapsed = 0; hero.classList.remove("is-looping"); raf = requestAnimationFrame(tick); }
     if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
 

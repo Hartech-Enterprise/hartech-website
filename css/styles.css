@@ -576,26 +576,24 @@ p { margin: 0 0 1em; }
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 16px;
   background: var(--header-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-/* Phones and tablets: the first screen is the headline over the playing scene, legend along the bottom */
+/* Phones and tablets: headline and buttons, then the playing scene in its own band (never behind the text),
+   then the legend. The first screen is filled top to bottom; the scene band takes the room that is left. */
 @media (max-width: 980px) {
   .hero.hero--3d { padding-top: 0; }   /* beats the general phone padding further down */
-  .hero--3d .hero__inner {
-    min-height: calc(100svh - var(--header-h)); padding: clamp(24px, 4svh, 48px) 0 96px;   /* bottom room for the legend */
-    align-content: start;
+  .hero--3d .hero__track { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h)); }
+  .hero--3d .hero__inner { display: contents; }
+  .hero--3d .hero__copy { order: 1; width: min(var(--container), 100% - 48px); margin-inline: auto; padding-top: clamp(24px, 4svh, 48px); }
+  .hero--3d .hero__scene {
+    order: 2; position: relative; inset: auto; flex: 1 1 auto;
+    min-height: clamp(200px, 26svh, 520px); margin-top: 16px;
   }
-  .hero--3d .fig { position: absolute; left: 0; right: 0; bottom: 18px; }   /* legend sits along the bottom of the first screen */
-}
-@media (max-width: 980px) and (max-height: 700px) {
-  /* Short screens: the headline covers more of the scene, so fade the scene further down behind it */
-  .hero--3d .hero__scene::after {
-    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 90%, transparent) 60%, transparent 92%);
+  .hero--3d .hero__scene canvas {   /* soft top and bottom edges so the band melts into the page */
+    position: absolute; inset: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
   }
-  /* ...and the legend follows the buttons instead of sitting off the bottom of the screen */
-  .hero--3d .hero__inner { padding-bottom: 24px; }
-  .hero--3d .fig { position: static; margin-top: 8px; }
-  .hero--3d .hero__scene::after {
-    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 40%, transparent 68%);
-  }
+  .hero--3d .hero__scene::after { content: none; }
+  .hero--3d .fig { order: 3; width: min(var(--container), 100% - 48px); margin: 0 auto 18px; }
 }
 @media (max-width: 640px) {
   /* A tighter headline so the scene has room on the first screen */

@@ -441,9 +441,10 @@ export function createHeroScene(host) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w / h < 1 ? 60 : 38;
-    // Desktop: shift the picture right (the text sits on the left). Phones: shift it down (the text sits on top).
+    // Desktop: shift the picture right (the text sits on the left). Phones/tablets: the scene has its own band
+    // below the buttons, so it stays centred.
     if (wide.matches) camera.setViewOffset(w, h, -w * 0.17, 0, w, h);
-    else camera.setViewOffset(w, h, 0, -h * 0.2, w, h);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     dirty = true;
   }
