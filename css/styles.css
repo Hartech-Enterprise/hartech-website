@@ -557,8 +557,9 @@ p { margin: 0 0 1em; }
 .fig svg.is-drawing .sc-draw * { fill-opacity: 0; }
 .fig svg.is-drawing.is-drawn .sc-draw * { fill-opacity: 1; transition: fill-opacity .9s var(--ease) .9s; }
 /* Hero story plays on a loop like a background video (js/scroll-fx.js); the legend lights up the current part */
-.hero .fig__legend li { transition: opacity .5s var(--ease); }
+.hero .fig__legend li, .hero .hero__line { transition: opacity .5s var(--ease); }
 .hero.is-zoomed .fig__legend li:not(.is-active) { opacity: .35; }
+.hero.is-zoomed .hero__line:not(.is-active) { opacity: .22; }   /* the headline word for the current part stays lit */
 /* Between loops the picture fades out and back in, like a looping video */
 .hero__scene canvas, .fig__stage svg { transition: opacity .7s var(--ease); }
 .hero.is-looping .hero__scene canvas, .hero.is-looping .fig__stage svg { opacity: 0; }
