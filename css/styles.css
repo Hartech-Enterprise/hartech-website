@@ -611,9 +611,7 @@ p { margin: 0 0 1em; }
 }
 /* Laptops/desktops: the story follows the scroll (js/scroll-fx.js adds .hero--tour). The hero stays pinned
    under the header while the tall track scrolls by: 8 steps of 60% of a screen from the first frame to the last. */
-.hero .hero__line { transition: opacity .5s var(--ease); }
 .hero--tour { overflow: clip; }
-.hero--tour.is-zoomed .hero__line:not(.is-active) { opacity: .22; }
 .hero--tour .hero__track { height: calc(100svh - var(--header-h) - clamp(24px, 5vh, 72px) - 24px + 8 * 60svh); }
 .hero--tour .hero__inner { position: sticky; top: calc(var(--header-h) + clamp(24px, 5vh, 72px)); }
 .hero--tour .fig.reveal { opacity: 1; transform: none; }
