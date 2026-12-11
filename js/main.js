@@ -93,10 +93,38 @@
       spy.forEach(function (s) { if (s.sec.getBoundingClientRect().top <= line) item = s.item; });
       // At the very bottom the last section may never reach the line: count it as on screen.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && spy.length) item = spy[spy.length - 1].item;
-      setCurrent(item);    };
-    window.addEventListener("scroll", updateSpy, { passive: true });   /* five measurements: cheap enough per scroll event */
+      setCurrent(item);
+    };
+
+    // After a click on a link to a section, the highlight waits until the smooth scroll has arrived,
+    // instead of lighting up straight away (or flickering through the sections on the way).
+    var jumping = null, settle = 0;
+    var arrive = function () {
+      clearTimeout(settle);
+      if (jumping) jumping.classList.remove("is-pending");
+      jumping = null;
+      updateSpy();
+    };
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href*="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href").split("#")[1];
+      if (!spy.some(function (s) { return s.sec.id === id; })) return;
+      if (jumping) jumping.classList.remove("is-pending");
+      jumping = a.closest("#nav") && spyItems.indexOf(a) !== -1 ? a : null;
+      if (jumping) jumping.classList.add("is-pending");   // css: no hover highlight until it becomes the current one
+      if (!jumping) jumping = document.createElement("a");   // still hold the highlight while the page scrolls
+      clearTimeout(settle);
+      settle = setTimeout(arrive, 400);   // in case the page is already there and doesn't scroll
+    });
+    window.addEventListener("scroll", function () {
+      if (!jumping) { updateSpy(); return; }   /* five measurements: cheap enough per scroll event */
+      clearTimeout(settle);
+      settle = setTimeout(arrive, 140);   // the scroll has stopped: we've arrived
+    }, { passive: true });
     window.addEventListener("resize", updateSpy);
-    updateSpy();  }
+    updateSpy();
+  }
 
   /* ---------- Search (submits to the shop) ---------- */
   function setSearch(open) {
