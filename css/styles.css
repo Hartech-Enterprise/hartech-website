@@ -201,6 +201,9 @@ p { margin: 0 0 1em; }
 }
 .nav__list > li > a:hover::after, .nav__list > li > a.active::after { transform: scaleX(1); }
 .nav__list > li > a:hover, .nav__toggle:hover, .nav__list > li > a.active, .nav__toggle.active { color: var(--accent); }
+/* Just clicked (js/main.js): stays plain while the page scrolls there, then lights up as the current section */
+.nav__list > li > a.is-pending:not(.active) { color: var(--ink); }
+.nav__list > li > a.is-pending:not(.active)::after { transform: scaleX(0); }
 .nav__toggle .i { transition: transform .25s; }
 
 .has-mega { position: static; }
