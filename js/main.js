@@ -63,6 +63,17 @@
   function closeMegas(except) { megas.forEach(function (m) { if (m !== except) setMega(m, false); }); }
   megas.forEach(function (m) {
     m.querySelector(".nav__toggle").addEventListener("click", function () {
+      // Laptops (the dropdown opens on hover): clicking "Shop Now" itself goes to the shop section
+      // on the home page, or to the shop page from anywhere else. Phones/tablets: it opens the list.
+      if (this.getAttribute("data-nav") === "shop" && window.matchMedia("(min-width: 981px) and (hover: hover)").matches) {
+        closeMegas();
+        if (!document.getElementById("shop")) { location.href = "shop.html"; return; }
+        // A real in-page link, so the smooth scroll, the nav highlight and the section reveal all behave as for the other links
+        var go = document.createElement("a");
+        go.href = "#shop"; go.hidden = true;
+        nav.appendChild(go); go.click(); nav.removeChild(go);
+        return;
+      }
       var open = !m.classList.contains("is-open");
       closeMegas(m);
       setMega(m, open);
