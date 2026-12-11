@@ -176,6 +176,19 @@
       el.style.transitionDelay = (i % 4) * 70 + "ms";
       io.observe(el);
     });
+    // A click on a link to a section starts its reveal straight away, so the content is already in place
+    // when the smooth scroll lands there (rather than fading in after arriving).
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href*="#"]');
+      var id = a && a.getAttribute("href").split("#")[1];
+      var sec = id && document.getElementById(id);
+      if (!sec) return;
+      Array.prototype.forEach.call(sec.querySelectorAll(".reveal:not(.is-in)"), function (el) {
+        el.classList.add("is-in");
+        el.querySelectorAll("[data-count]").forEach(countUp);
+        io.unobserve(el);
+      });
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
   }

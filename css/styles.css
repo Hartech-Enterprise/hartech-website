@@ -86,7 +86,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }   /* nav jumps land with the section's top edge right under the header */
 body {
   margin: 0;
   font-family: var(--font);
