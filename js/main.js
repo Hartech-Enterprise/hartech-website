@@ -72,8 +72,10 @@
     megas.forEach(function (m) { if (!m.contains(e.target) && m.classList.contains("is-open")) setMega(m, false); });
   });
   nav.addEventListener("click", function (e) {
-    if (e.target.closest("a")) { setMenu(false); closeMegas(); }
+    if (e.target.closest("a")) { setMenu(false); closeMegas(); nav.classList.add("is-quiet"); }
   });
+  // Hover menus come back once the pointer has left the nav (css: .nav.is-quiet).
+  nav.addEventListener("mouseleave", function () { nav.classList.remove("is-quiet"); });
 
   /* ---------- Home page: highlight the nav item for the section on screen (like Home at the top) ---------- */
   var homeLink = nav.querySelector('[data-nav="home"].active');
