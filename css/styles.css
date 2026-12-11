@@ -371,8 +371,10 @@ p { margin: 0 0 1em; }
 .ticker__track span::after { content: "+"; margin: 0 28px; opacity: .6; }
 
 /* ---------- Sections ---------- */
-.section { padding: 120px 0; position: relative; }
-.section--tight { padding: 72px 0; }
+/* --sec-pad: the section's top/bottom padding. A nav jump (#about, #contact...) skips most of the top padding,
+   so the content starts just under the header instead of after a band of empty space. */
+.section { --sec-pad: 120px; padding: var(--sec-pad) 0; position: relative; scroll-margin-top: calc(32px - var(--sec-pad)); }
+.section--tight { --sec-pad: 72px; }
 .section--alt { background: var(--bg-alt); }
 .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 64px; align-items: end; margin-bottom: 64px; }
 .sec-head .sec-index { grid-column: 1 / -1; }
@@ -675,13 +677,13 @@ p { margin: 0 0 1em; }
   .ind__desc { grid-column: 3 / 4; grid-row: 2; opacity: .8; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .cta { padding: 40px 32px; gap: 36px; }
-  .section { padding: 96px 0; }
+  .section { --sec-pad: 96px; }
 }
 
 @media (max-width: 640px) {
   .container { width: min(var(--container), 100% - 36px); }
   .hide-sm { display: none !important; }
-  .section { padding: 80px 0; }
+  .section { --sec-pad: 80px; }
   .hero__line { flex-direction: column; gap: 6px; }
   .hero__line em { margin: 0 0 10px; font-size: 10.5px; }
   .hero__title { line-height: 1; }
