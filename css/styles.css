@@ -210,9 +210,11 @@ p { margin: 0 0 1em; }
 .mega {
   position: absolute; left: 0; right: 0; top: 100%;
   background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
-  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s;
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .12s, transform .12s, visibility 0s linear .12s;
 }
-.has-mega.is-open .mega, .has-mega:hover .mega { opacity: 1; visibility: visible; transform: none; }
+.has-mega.is-open .mega, .has-mega:hover .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s, visibility 0s; }
+/* Just after a nav click (js/main.js): hovering doesn't reopen a menu over the section we're jumping to */
+.nav.is-quiet .has-mega:not(.is-open):hover .mega { opacity: 0; visibility: hidden; transition: none; }
 .has-mega.is-open .nav__toggle .i, .has-mega:hover .nav__toggle .i { transform: rotate(180deg); }
 .mega__grid { width: min(var(--container), 100% - 48px); margin: 0 auto; padding: 32px 0 36px; display: grid; grid-template-columns: repeat(4, 1fr) 1.25fr; gap: 32px; }
 .mega__col h4 { display: flex; align-items: baseline; gap: 10px; font-size: 15px; letter-spacing: -.01em; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
