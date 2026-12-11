@@ -580,8 +580,9 @@ p { margin: 0 0 1em; }
 .hero__scene { display: none; }
 .hero--3d .hero__track { position: relative; }
 .hero--3d .hero__scene { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero__view { position: relative; width: 100%; height: 100%; }
 .hero__scene canvas { display: block; width: 100%; height: 100%; }
-.hero--3d .hero__scene::after {
+.hero--3d .hero__view::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 42%, transparent 70%);
 }
@@ -594,43 +595,50 @@ p { margin: 0 0 1em; }
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 16px;
   background: var(--header-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-/* Phones and tablets: headline and buttons, then the playing scene in its own band (never behind the text),
-   then the legend. The first screen is filled top to bottom; the scene band takes the room that is left. */
+/* Phones and tablets: the playing scene in a band at the top, a divider, then the headline (the word for the
+   current part lights up), text and buttons, and the 01-04 legend under the buttons. */
 @media (max-width: 980px) {
   .hero.hero--3d { padding-top: 0; }   /* beats the general phone padding further down */
+  /* The hero fills the first screen exactly: the scene band takes all the height the copy and legend leave */
   .hero--3d .hero__track { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h)); }
   .hero--3d .hero__inner { display: contents; }
-  .hero--3d .hero__copy { order: 1; width: min(var(--container), 100% - 48px); margin-inline: auto; padding-top: clamp(24px, 4svh, 48px); }
   .hero--3d .hero__scene {
-    order: 2; position: relative; inset: auto; flex: 1 1 auto;
-    min-height: clamp(200px, 26svh, 520px); margin-top: 16px;
+    order: 1; position: relative; inset: auto; flex: 1 1 auto;
+    min-height: clamp(140px, 22svh, 460px);
   }
-  .hero--3d .hero__scene canvas {   /* soft top and bottom edges so the band melts into the page */
+  .hero--3d .hero__view {   /* soft bottom edge so the band melts into the page */
     position: absolute; inset: 0;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
   }
-  .hero--3d .hero__scene::after { content: none; }
-  .hero--3d .fig { order: 3; width: min(var(--container), 100% - 48px); margin: 0 auto 18px; }
+  .hero--3d .hero__view::after { content: none; }
+  .hero--3d .hero__copy {   /* the divider between the scene and the headline */
+    order: 2; width: min(var(--container), 100% - 48px); margin-inline: auto;
+    padding-top: clamp(24px, 4svh, 40px); border-top: 1px solid var(--line);
+  }
+  .hero--3d .fig {   /* the 01-04 legend under the buttons */
+    order: 3; width: min(var(--container), 100% - 48px); margin: 32px auto 24px; padding: 0;
+  }
 }
 @media (max-width: 640px) {
   /* A tighter headline so the scene has room on the first screen */
   .hero--3d .hero__line em { display: none; }   /* the legend already names the four parts */
   .hero--3d .tag { margin-bottom: 18px; }
-  .hero--3d .hero__title { margin-bottom: 18px; }
+  .hero--3d .hero__title { margin-bottom: 24px; }
   .hero--3d .lead { font-size: 1rem; }
-  .hero--3d .hero__cta { margin-top: 20px; }
-  .hero--3d .hero__cta .btn { padding-inline: 18px; }
+  .hero--3d .hero__cta { margin-top: 28px; }
+  .hero--3d .hero__cta { display: grid; grid-template-columns: 1fr 1fr; }   /* two equal buttons across the row */
+  .hero--3d .hero__cta .btn { padding-inline: 14px; justify-content: center; }
 }
 @media (min-width: 981px) {
   .hero--3d { padding-top: 0; }
   .hero--3d .hero__inner { padding-top: clamp(24px, 5vh, 72px); min-height: calc(100svh - var(--header-h)); }
   .hero--3d .fig { align-self: end; padding-bottom: 36px; }
   .hero--3d .hero__copy { padding-bottom: clamp(64px, 16vh, 180px); }   /* sit the headline a bit above the middle, clear of the legend */
-  .hero--3d .hero__scene::after {
+  .hero--3d .hero__view::after {
     background:
       linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 30%, transparent 56%),
-      linear-gradient(0deg, var(--bg) 0%, transparent 14%);
+      linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 9%, transparent 26%);
   }
 }
 

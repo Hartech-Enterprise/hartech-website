@@ -28,8 +28,12 @@ const easeBack = (t) => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 export function createHeroScene(host) {
+  // host covers the whole hero; view is the screen-sized window onto the scene (sticky on laptops, see css)
+  const view = document.createElement("div");
+  view.className = "hero__view";
+  host.appendChild(view);
   const canvas = document.createElement("canvas");
-  host.appendChild(canvas);
+  view.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   const scene = new THREE.Scene();
@@ -436,15 +440,15 @@ export function createHeroScene(host) {
   /* ---------- Size: keep the subject clear of the headline ---------- */
   const wide = window.matchMedia("(min-width: 981px)");
   function resize() {
-    const w = host.clientWidth, h = host.clientHeight;
+    const w = view.clientWidth, h = view.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w / h < 1 ? 60 : 38;
     // Desktop: shift the picture right (the text sits on the left). Phones/tablets: the scene has its own band
-    // below the buttons, so it stays centred.
+    // above the copy, so it stays centred.
     if (wide.matches) camera.setViewOffset(w, h, -w * 0.17, 0, w, h);
-    else camera.clearViewOffset();
+    else camera.clearViewOffset();   // phones/tablets: the scene has its own band, so it stays centred
     camera.updateProjectionMatrix();
     dirty = true;
   }
@@ -477,10 +481,10 @@ export function createHeroScene(host) {
 
   applyTheme();
   resize();
-  new ResizeObserver(resize).observe(host);
+  new ResizeObserver(resize).observe(view);
   wide.addEventListener && wide.addEventListener("change", resize);
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; setRunning(onScreen); }).observe(host);
+  new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; setRunning(onScreen); }).observe(view);
   setRunning(true);
 
   return {
