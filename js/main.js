@@ -75,6 +75,29 @@
     if (e.target.closest("a")) { setMenu(false); closeMegas(); }
   });
 
+  /* ---------- Home page: highlight the nav item for the section on screen (like Home at the top) ---------- */
+  var homeLink = nav.querySelector('[data-nav="home"].active');
+  if (homeLink) {
+    var spy = ["solutions", "shop", "about", "industries", "contact"].map(function (id) {
+      return { sec: document.getElementById(id), item: nav.querySelector('[data-nav="' + id + '"]') };
+    }).filter(function (s) { return s.sec && s.item; });
+    var spyItems = [homeLink].concat(spy.map(function (s) { return s.item; }));
+    var current = homeLink;
+    var setCurrent = function (item) {
+      if (item === current) return;
+      current = item;
+      spyItems.forEach(function (el) { el.classList.toggle("active", el === item); });
+    };
+    var updateSpy = function () {
+      var line = header.offsetHeight + window.innerHeight * 0.3, item = homeLink;
+      spy.forEach(function (s) { if (s.sec.getBoundingClientRect().top <= line) item = s.item; });
+      // At the very bottom the last section may never reach the line: count it as on screen.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && spy.length) item = spy[spy.length - 1].item;
+      setCurrent(item);    };
+    window.addEventListener("scroll", updateSpy, { passive: true });   /* five measurements: cheap enough per scroll event */
+    window.addEventListener("resize", updateSpy);
+    updateSpy();  }
+
   /* ---------- Search (submits to the shop) ---------- */
   function setSearch(open) {
     searchPanel.hidden = !open;
