@@ -625,6 +625,11 @@ p { margin: 0 0 1em; }
   .hero--3d { padding-top: 0; }
   .hero--3d .hero__inner { padding-top: clamp(24px, 5vh, 72px); min-height: calc(100svh - var(--header-h)); }
   .hero--3d .hero__copy { padding-bottom: clamp(24px, 5vh, 72px); }   /* balances the top padding: the copy sits in the middle */
+  /* The copy grows with big monitors (same as before up to about 1440px wide) */
+  .hero--3d .hero__title { font-size: clamp(2.8rem, min(6.2vw, 13vh), 9rem); }
+  .hero--3d .hero__line em { font-size: clamp(12px, .68vw, 15px); }
+  .hero--3d .lead { font-size: clamp(1.15rem, 1.1vw, 1.55rem); max-width: 30em; }
+  .hero--3d .hero__cta .btn { font-size: clamp(15px, .9vw, 19px); padding: 1.07em 1.6em; }
   .hero--3d .hero__view::after {
     background:
       linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 30%, transparent 56%),
