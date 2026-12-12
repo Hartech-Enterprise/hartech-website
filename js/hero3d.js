@@ -414,7 +414,7 @@ export function createHeroScene(host) {
   }
   // Tall (phone) screens see less width, so the camera stands further back (except inside the office).
   function place(pos, look) {
-    const back = camera.aspect < 1 && !(room.visible && pos.z < 7) ? 1.55 : 1;
+    const back = room.visible && pos.z < 7 ? 1 : camera.aspect < 1 ? 1.55 : fit;   // never inside the office
     camera.position.copy(look).add(pos.sub(look).multiplyScalar(back));
     camera.lookAt(look);
   }
@@ -438,17 +438,30 @@ export function createHeroScene(host) {
   }
 
   /* ---------- Size: keep the subject clear of the headline ---------- */
+  // Laptops/desktops: the picture is centred in the free space to the right of the headline, measured on every
+  // resize, and the camera stands further back when that space is narrow for its height (so any window size works).
+  // Phones/tablets: the scene has its own band above the copy, so it stays centred.
   const wide = window.matchMedia("(min-width: 981px)");
+  const copy = host.closest(".hero") && host.closest(".hero").querySelector(".hero__copy");
+  const FREE_RATIO = 1.4;    // height / free width above which the camera stands further back
+  let fit = 1;
   function resize() {
     const w = view.clientWidth, h = view.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w / h < 1 ? 60 : 38;
-    // Desktop: shift the picture right (the text sits on the left). Phones/tablets: the scene has its own band
-    // above the copy, so it stays centred.
-    if (wide.matches) camera.setViewOffset(w, h, -w * 0.17, 0, w, h);
-    else camera.clearViewOffset();   // phones/tablets: the scene has its own band, so it stays centred
+    fit = 1;
+    if (wide.matches) {
+      const v = view.getBoundingClientRect();
+      const textRight = copy ? copy.getBoundingClientRect().right - v.left : w * 0.45;
+      const left = clamp(textRight, w * 0.3, w * 0.6);   // where the free space starts
+      const free = w - left;
+      camera.setViewOffset(w, h, -((left + free / 2) - w / 2), 0, w, h);
+      fit = clamp(FREE_RATIO * h / free, 1, 1.8);
+    } else {
+      camera.clearViewOffset();
+    }
     camera.updateProjectionMatrix();
     dirty = true;
   }

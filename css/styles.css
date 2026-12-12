@@ -35,7 +35,7 @@
 
   --radius: 6px;
   --radius-lg: 10px;
-  --container: 1240px;
+  --container: clamp(1240px, 86vw, 1760px);   /* page width grows with big monitors (smaller side margins) */
   --header-h: 72px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -588,13 +588,7 @@ p { margin: 0 0 1em; }
 }
 .hero--3d .hero__inner { z-index: 1; }
 .hero--3d .hero__inner { position: relative; }
-.hero--3d .fig { background: none; box-shadow: none; border: 0; padding: 0; }
-.hero--3d .fig.reveal { opacity: 1; transform: none; }   /* the legend is part of the first screen: no fade-in needed */
-.hero--3d .fig__head, .hero--3d .fig__stage { display: none; }
-.hero--3d .fig__legend {
-  border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 16px;
-  background: var(--header-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
+.hero--3d .fig { display: none; }   /* the 3D scene replaces the drawing (the figure has no legend any more) */
 /* Phones and tablets: the playing scene in a band at the top, a divider, then the headline (the word for the
    current part lights up), text and buttons, and the 01-04 legend under the buttons. */
 @media (max-width: 980px) {
@@ -614,10 +608,7 @@ p { margin: 0 0 1em; }
   .hero--3d .hero__view::after { content: none; }
   .hero--3d .hero__copy {   /* the divider between the scene and the headline */
     order: 2; width: min(var(--container), 100% - 48px); margin-inline: auto;
-    padding-top: clamp(24px, 4svh, 40px); border-top: 1px solid var(--line);
-  }
-  .hero--3d .fig {   /* the 01-04 legend under the buttons */
-    order: 3; width: min(var(--container), 100% - 48px); margin: 32px auto 24px; padding: 0;
+    padding: clamp(24px, 4svh, 40px) 0 clamp(28px, 4svh, 44px); border-top: 1px solid var(--line);
   }
 }
 @media (max-width: 640px) {
@@ -633,8 +624,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 981px) {
   .hero--3d { padding-top: 0; }
   .hero--3d .hero__inner { padding-top: clamp(24px, 5vh, 72px); min-height: calc(100svh - var(--header-h)); }
-  .hero--3d .fig { align-self: end; padding-bottom: 36px; }
-  .hero--3d .hero__copy { padding-bottom: clamp(64px, 16vh, 180px); }   /* sit the headline a bit above the middle, clear of the legend */
+  .hero--3d .hero__copy { padding-bottom: clamp(24px, 5vh, 72px); }   /* balances the top padding: the copy sits in the middle */
   .hero--3d .hero__view::after {
     background:
       linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 30%, transparent 56%),
